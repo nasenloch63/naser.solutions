@@ -75,9 +75,15 @@
 :root[data-theme-reveal]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+:root[data-theme-reveal]::view-transition-old(root) {
+  z-index: 1;
 }
 
 :root[data-theme-reveal]::view-transition-new(root) {
+  z-index: 9999;
   animation: theme-reveal 680ms cubic-bezier(.42, 0, .18, 1) both;
 }
 
