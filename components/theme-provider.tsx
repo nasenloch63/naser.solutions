@@ -7,7 +7,7 @@ import { applyTheme, nextThemeBoundary, parseThemeOverride, scheduledTheme, THEM
 
 interface ThemeContextType {
   theme: Theme
-  toggleTheme: () => void
+  toggleTheme: (event: React.MouseEvent<HTMLButtonElement>) => void
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -17,7 +17,6 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light")
-  const fadeTimer = useRef<number | undefined>(undefined)
   const toggleVersion = useRef(0)
   const activeTransition = useRef<ViewTransition | null>(null)
   const preference = useRef<ThemeOverride | null>(null)
@@ -42,15 +41,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.addEventListener("visibilitychange", syncTheme)
     return () => {
       window.clearTimeout(timeout)
-      window.clearTimeout(fadeTimer.current)
-      document.documentElement.removeAttribute("data-theme-fade")
       document.documentElement.removeAttribute("data-theme-reveal")
       window.removeEventListener("focus", syncTheme)
       document.removeEventListener("visibilitychange", syncTheme)
     }
   }, [])
 
-  const toggleTheme = () => {
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement
     const currentTheme = (activeTransition.current && preference.current?.theme) ?? (root.classList.contains("dark") ? "dark" : "light")
     const newTheme: Theme = currentTheme === "light" ? "dark" : "light"
@@ -75,13 +72,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (reduced || !document.startViewTransition) {
-      root.toggleAttribute("data-theme-fade", !reduced)
-      window.clearTimeout(fadeTimer.current)
-      if (!reduced) fadeTimer.current = window.setTimeout(() => root.removeAttribute("data-theme-fade"), 350)
       commit()
       return
     }
 
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = bounds.left + bounds.width / 2
+    const y = bounds.top + bounds.height / 2
+    const radius = Math.hypot(Math.max(x, root.clientWidth - x), Math.max(y, root.clientHeight - y))
+    root.style.setProperty("--reveal-origin", `${x}px ${y}px`)
+    root.style.setProperty("--reveal-radius", `${Math.ceil(radius)}px`)
     root.setAttribute("data-theme-reveal", "")
 
     try {
