@@ -3,7 +3,7 @@ import { test, mock } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import nodemailer, { type SendMailOptions } from 'nodemailer'
 import { POST } from '../app/api/contact/route'
-import { nextThemeBoundary, parseThemeOverride, scheduledTheme, themeInitScript } from '../lib/theme'
+import { nextThemeBoundary, parseThemeOverride, scheduledTheme, themeInitScript, themeRevealGeometry } from '../lib/theme'
 import { deviceLanguage, requestLanguage, resolveLanguage, supportedLanguages } from '../lib/language'
 import { siteCopy } from '../lib/site-copy'
 import { profileCopy } from '../lib/profile-copy'
@@ -57,6 +57,32 @@ test('manual theme choices expire at the next local 10:00 or 18:00 boundary', ()
   for (const raw of [null, '{', '[]', '"dark"', '{"theme":"dark","expiresAt":"tomorrow"}']) {
     assert.equal(parseThemeOverride(raw, new Date()), null)
   }
+})
+
+test('circular theme reveal geometry uses box-relative percentages covering every viewport corner', () => {
+  const cases = [
+    { viewport: { width: 1440, height: 900 }, bounds: { left: 1170, top: 18, width: 44, height: 44 } },
+    { viewport: { width: 2560, height: 1440 }, bounds: { left: 1920, top: 18, width: 44, height: 44 } },
+    { viewport: { width: 390, height: 844 }, bounds: { left: 282, top: 18, width: 44, height: 44 } },
+  ]
+  for (const { viewport, bounds } of cases) {
+    const { origin, radius } = themeRevealGeometry(bounds, viewport)
+    assert.ok(!origin.includes('px') && !radius.includes('px'), 'must not emit px units')
+    const [ox, oy] = origin.split(' ').map(v => Number.parseFloat(v))
+    const rPct = Number.parseFloat(radius)
+    const cx = (ox / 100) * viewport.width
+    const cy = (oy / 100) * viewport.height
+    assert.ok(Math.abs(cx - (bounds.left + bounds.width / 2)) < 0.1)
+    assert.ok(Math.abs(cy - (bounds.top + bounds.height / 2)) < 0.1)
+    const resolvedRadiusPx = (rPct / 100) * (Math.hypot(viewport.width, viewport.height) / Math.SQRT2)
+    for (const [cornerX, cornerY] of [[0, 0], [viewport.width, 0], [0, viewport.height], [viewport.width, viewport.height]]) {
+      assert.ok(resolvedRadiusPx >= Math.hypot(cx - cornerX, cy - cornerY), 'radius must reach every corner')
+    }
+  }
+  const fallback = themeRevealGeometry(null, { width: 1440, height: 900 })
+  assert.equal(fallback.origin, '50.0000% 0.0000%')
+  const fallbackRadiusPx = (Number.parseFloat(fallback.radius) / 100) * (Math.hypot(1440, 900) / Math.SQRT2)
+  assert.ok(fallbackRadiusPx >= Math.hypot(720, 900))
 })
 
 test('default language follows device preference order and regional language tags', () => {

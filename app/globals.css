@@ -71,9 +71,19 @@
   .lang-dropdown-panel { transition: none; }
 }
 
+@property --theme-reveal-radius {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
 :root[data-theme-reveal]::view-transition,
 :root[data-theme-reveal]::view-transition-image-pair(root) {
   pointer-events: none;
+}
+
+:root[data-theme-reveal]::view-transition-group(root) {
+  animation: none;
 }
 
 :root[data-theme-reveal]::view-transition-old(root),
@@ -82,13 +92,19 @@
   mix-blend-mode: normal;
 }
 
+:root[data-theme-reveal]::view-transition-old(root) {
+  z-index: 1;
+}
+
 :root[data-theme-reveal]::view-transition-new(root) {
-  animation: theme-circle 500ms cubic-bezier(.25, .65, .35, 1) both;
+  z-index: 9999;
+  clip-path: circle(var(--theme-reveal-radius) at var(--reveal-origin));
+  animation: theme-circle 520ms cubic-bezier(.4, 0, .2, 1) both;
 }
 
 @keyframes theme-circle {
-  from { clip-path: circle(0 at var(--reveal-origin)); }
-  to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+  from { --theme-reveal-radius: 0%; }
+  to { --theme-reveal-radius: var(--reveal-radius, 150%); }
 }
 
 :root {

@@ -3,7 +3,7 @@
 import type * as React from "react"
 import { createContext, useContext, useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
-import { applyTheme, nextThemeBoundary, parseThemeOverride, scheduledTheme, THEME_OVERRIDE_KEY, type Theme, type ThemeOverride } from "@/lib/theme"
+import { applyTheme, nextThemeBoundary, parseThemeOverride, scheduledTheme, THEME_OVERRIDE_KEY, themeRevealGeometry, type Theme, type ThemeOverride } from "@/lib/theme"
 
 interface ThemeContextType {
   theme: Theme
@@ -77,11 +77,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
 
     const bounds = event.currentTarget.getBoundingClientRect()
-    const x = bounds.left + bounds.width / 2
-    const y = bounds.top + bounds.height / 2
-    const radius = Math.hypot(Math.max(x, root.clientWidth - x), Math.max(y, root.clientHeight - y))
-    root.style.setProperty("--reveal-origin", `${x}px ${y}px`)
-    root.style.setProperty("--reveal-radius", `${Math.ceil(radius)}px`)
+    const { origin, radius } = themeRevealGeometry(bounds, {
+      width: window.innerWidth || root.clientWidth,
+      height: window.innerHeight || root.clientHeight,
+    })
+    root.style.setProperty("--reveal-origin", origin)
+    root.style.setProperty("--reveal-radius", radius)
     root.setAttribute("data-theme-reveal", "")
 
     try {

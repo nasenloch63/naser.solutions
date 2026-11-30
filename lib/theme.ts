@@ -35,5 +35,26 @@ export function applyTheme(theme: Theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0a0a0a" : "#fcfcfc")
 }
 
+export function themeRevealGeometry(
+  bounds: Pick<DOMRectReadOnly, "left" | "top" | "width" | "height"> | null | undefined,
+  viewport: { width: number; height: number },
+): { origin: string; radius: string } {
+  const width = viewport.width > 0 ? viewport.width : 1
+  const height = viewport.height > 0 ? viewport.height : 1
+  const hasBounds = Boolean(bounds && bounds.width > 0 && bounds.height > 0)
+  const x = hasBounds ? bounds!.left + bounds!.width / 2 : width / 2
+  const y = hasBounds ? bounds!.top + bounds!.height / 2 : 0
+  const maxRadiusPx = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+  // CSS Shapes resolves circle() percentage radii against hypot(w, h) / sqrt(2).
+  const referenceLength = Math.hypot(width, height) / Math.SQRT2 || 1
+  const radiusPercent = Math.ceil((maxRadiusPx / referenceLength) * 100)
+  const originX = (x / width) * 100
+  const originY = (y / height) * 100
+  return {
+    origin: `${originX.toFixed(4)}% ${originY.toFixed(4)}%`,
+    radius: `${radiusPercent}%`,
+  }
+}
+
 // Runs before paint so the scheduled default does not flash the wrong theme.
 export const themeInitScript = `(() => { const now = new Date(); const hour = now.getHours(); let theme = hour >= 18 || hour < 10 ? 'dark' : 'light'; try { const saved = JSON.parse(sessionStorage.getItem('${THEME_OVERRIDE_KEY}')); if ((saved?.theme === 'dark' || saved?.theme === 'light') && typeof saved.expiresAt === 'number' && Number.isFinite(saved.expiresAt) && saved.expiresAt > now.getTime()) theme = saved.theme; } catch {} document.documentElement.classList.toggle('dark', theme === 'dark'); document.documentElement.style.colorScheme = theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#fcfcfc'); })();`
