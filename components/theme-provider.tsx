@@ -56,7 +56,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     try { sessionStorage.setItem(THEME_OVERRIDE_KEY, JSON.stringify(override)) } catch {}
 
     const version = ++toggleVersion.current
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const commit = () => {
       if (version !== toggleVersion.current) return
       flushSync(() => {
@@ -71,7 +70,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.removeAttribute("data-theme-reveal")
     }
 
-    if (reduced || !document.startViewTransition) {
+    if (!document.startViewTransition) {
       commit()
       return
     }
