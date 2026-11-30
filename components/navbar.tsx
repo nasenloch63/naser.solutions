@@ -98,7 +98,7 @@ export function Navbar() {
             <LanguageSwitcher />
             <button
               type="button"
-              onClick={(e) => toggleTheme(e)}
+              onClick={toggleTheme}
               className="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full hover:bg-secondary active:scale-90 transition-[background-color,transform] duration-200"
               aria-label={t("ui.theme")} title={t("ui.theme")}
             >
@@ -138,7 +138,7 @@ export function Navbar() {
             <LanguageSwitcherCompact />
             <button
               type="button"
-              onClick={(e) => toggleTheme(e)}
+              onClick={toggleTheme}
               className="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full hover:bg-secondary active:scale-90 transition-[background-color,transform] duration-200"
               aria-label={t("ui.theme")} title={t("ui.theme")}
             >

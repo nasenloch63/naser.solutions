@@ -71,25 +71,25 @@
   .lang-dropdown-panel { transition: none; }
 }
 
+:root[data-theme-reveal]::view-transition,
+:root[data-theme-reveal]::view-transition-image-pair(root) {
+  pointer-events: none;
+}
+
 :root[data-theme-reveal]::view-transition-old(root),
 :root[data-theme-reveal]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-  pointer-events: none;
 }
 
 :root[data-theme-reveal]::view-transition-old(root) {
   z-index: 1;
+  animation: theme-crossfade 360ms ease-in-out both;
 }
 
-:root[data-theme-reveal]::view-transition-new(root) {
-  z-index: 9999;
-  animation: theme-reveal 680ms cubic-bezier(.42, 0, .18, 1) both;
-}
-
-@keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
-  to { clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y)); }
+@keyframes theme-crossfade {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

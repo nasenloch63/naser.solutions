@@ -7,7 +7,7 @@ import { applyTheme, nextThemeBoundary, parseThemeOverride, scheduledTheme, THEM
 
 interface ThemeContextType {
   theme: Theme
-  toggleTheme: (event?: React.MouseEvent<HTMLElement>) => void
+  toggleTheme: () => void
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -18,6 +18,7 @@ const ThemeContext = createContext<ThemeContextType>({
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light")
   const fadeTimer = useRef<number | undefined>(undefined)
+  const toggleVersion = useRef(0)
   const activeTransition = useRef<ViewTransition | null>(null)
   const preference = useRef<ThemeOverride | null>(null)
 
@@ -49,27 +50,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  const toggleTheme = (event?: React.MouseEvent<HTMLElement>) => {
+  const toggleTheme = () => {
     const root = document.documentElement
-    // Read ground-truth theme directly from the DOM so initial or rapid clicks never drift
-    const currentTheme: Theme = root.classList.contains("dark") ? "dark" : "light"
+    const currentTheme = (activeTransition.current && preference.current?.theme) ?? (root.classList.contains("dark") ? "dark" : "light")
     const newTheme: Theme = currentTheme === "light" ? "dark" : "light"
     const override: ThemeOverride = { theme: newTheme, expiresAt: nextThemeBoundary(new Date()).getTime() }
     preference.current = override
     try { sessionStorage.setItem(THEME_OVERRIDE_KEY, JSON.stringify(override)) } catch {}
 
+    const version = ++toggleVersion.current
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const commit = () => {
-      applyTheme(newTheme)
-      try {
-        flushSync(() => setTheme(newTheme))
-      } catch {
+      if (version !== toggleVersion.current) return
+      flushSync(() => {
+        applyTheme(newTheme)
         setTheme(newTheme)
-      }
+      })
     }
 
     if (activeTransition.current) {
-      try { activeTransition.current.skipTransition() } catch {}
+      activeTransition.current.skipTransition()
       activeTransition.current = null
       root.removeAttribute("data-theme-reveal")
     }
@@ -82,22 +82,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       return
     }
 
-    const rect = event?.currentTarget?.getBoundingClientRect()
-    const x = rect && rect.width > 0 ? rect.left + rect.width / 2 : window.innerWidth / 2
-    const y = rect && rect.height > 0 ? rect.top + rect.height / 2 : 0
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
-    root.style.setProperty("--reveal-x", `${x}px`)
-    root.style.setProperty("--reveal-y", `${y}px`)
-    root.style.setProperty("--reveal-radius", `${Math.ceil(radius)}px`)
     root.setAttribute("data-theme-reveal", "")
 
     try {
       const transition = document.startViewTransition(commit)
       activeTransition.current = transition
-      void transition.ready.catch(() => {
-        applyTheme(newTheme)
-        setTheme(newTheme)
-      })
+      void transition.ready.catch(() => {})
       void transition.finished
         .catch(() => {})
         .finally(() => {
