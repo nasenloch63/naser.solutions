@@ -52,7 +52,7 @@ haze-chill-demo.naser-solutions.de {
 	reverse_proxy 127.0.0.1:3002
 }
 
-dhv-kassel.naser-solutions.de {
+dhv-kassel.naser-solutions.de, dhvkassel.de, www.dhvkassel.de {
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:3004
 }
@@ -92,7 +92,7 @@ verdi.naser-solutions.de {
 	file_server
 }
 
-kassel-united.naser-solutions.de {
+kassel-united.naser-solutions.de, kassel-united.de, www.kassel-united.de {
 	encode zstd gzip
 	root * /var/www/sites/kassel-united
 	try_files {path} {path}/ /index.html
