@@ -62,12 +62,14 @@ kgauto.naser-solutions.de {
 	reverse_proxy 127.0.0.1:3005
 }
 
-foodspottanger.naser-solutions.de {
-	encode zstd gzip
-	reverse_proxy 127.0.0.1:3006
-}
-
 # --- Static Sites (0 MB RAM, served directly by Caddy) ---
+
+qr-code-expo.naser-solutions.de {
+	encode zstd gzip
+	root * /var/www/sites/qr_card
+	try_files {path} {path}/ /index.html
+	file_server
+}
 
 svetlanascakes.naser-solutions.de {
 	encode zstd gzip

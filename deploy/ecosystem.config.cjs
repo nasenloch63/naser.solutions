@@ -50,13 +50,5 @@ module.exports = {
       max_memory_restart: '350M',
       env: { NODE_ENV: 'production', PORT: 3005, HOSTNAME: '127.0.0.1' },
     },
-    {
-      name: 'foodspottanger',
-      cwd: '/var/www/sites/foodspottanger',
-      script: 'npm',
-      args: 'run start -- -H 127.0.0.1 -p 3006',
-      max_memory_restart: '350M',
-      env: { NODE_ENV: 'production', PORT: 3006, HOSTNAME: '127.0.0.1' },
-    },
   ],
 }
