@@ -39,11 +39,10 @@ tylers-designerz.naser-solutions.de, tylers-designers.de, www.tylers-designers.d
 	file_server
 }
 
-# Placeholder for joes-garage.net (uncomment once repo/port is added):
-# joes-garage.net, www.joes-garage.net {
-# 	encode zstd gzip
-# 	reverse_proxy 127.0.0.1:3007
-# }
+joes-garage.net, www.joes-garage.net {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3007
+}
 
 # --- Demo / Project Sites (Next.js via PM2) ---
 
@@ -62,14 +61,24 @@ kgauto.naser-solutions.de {
 	reverse_proxy 127.0.0.1:3005
 }
 
-# --- Static Sites (0 MB RAM, served directly by Caddy) ---
+# --- Haze & Chill QRcode_expo (Team Dashboard at / + QR Generator at /qr + Guest Menu at /tisch/:n) ---
 
-qr-code-expo.naser-solutions.de {
+qr-code-expo.naser-solutions.de, karte.haze-chill.com {
 	encode zstd gzip
-	root * /var/www/sites/qr_card
-	try_files {path} {path}/ /index.html
-	file_server
+
+	@backend path /api/* /qr /speisekarte /karte /passwort-reset /tisch/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	handle {
+		root * /var/www/sites/qr_card_expo/dist
+		try_files {path} /index.html
+		file_server
+	}
 }
+
+# --- Static Sites (0 MB RAM, served directly by Caddy) ---
 
 svetlanascakes.naser-solutions.de {
 	encode zstd gzip

@@ -42,6 +42,9 @@ if [[ -f "package.json" ]]; then
   if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.build ? 0 : 1)"; then
     echo "==> Building ${PROJECT}..."
     NODE_OPTIONS="--max-old-space-size=1536" npm run build
+  elif node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts['build:vercel'] ? 0 : 1)"; then
+    echo "==> Building ${PROJECT} (web export)..."
+    NODE_OPTIONS="--max-old-space-size=1536" npm run build:vercel
   fi
 fi
 

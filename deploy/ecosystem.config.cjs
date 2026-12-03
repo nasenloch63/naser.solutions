@@ -50,5 +50,27 @@ module.exports = {
       max_memory_restart: '350M',
       env: { NODE_ENV: 'production', PORT: 3005, HOSTNAME: '127.0.0.1' },
     },
+    {
+      name: 'joe-s-garage-website',
+      cwd: '/var/www/sites/joe-s-garage-website',
+      script: 'npm',
+      args: 'run start -- -H 127.0.0.1 -p 3007',
+      max_memory_restart: '350M',
+      env: { NODE_ENV: 'production', PORT: 3007, HOSTNAME: '127.0.0.1' },
+    },
+    {
+      name: 'qr_card_expo',
+      cwd: '/var/www/sites/qr_card_expo',
+      script: 'node',
+      args: '--import tsx --env-file-if-exists=.env server/index.ts --host 127.0.0.1 --port 8787',
+      max_memory_restart: '350M',
+      env: {
+        NODE_ENV: 'production',
+        VERCEL: '1',
+        PORT: 8787,
+        HOST: '127.0.0.1',
+        ALLOWED_HOSTS: 'qr-code-expo.naser-solutions.de,karte.haze-chill.com',
+      },
+    },
   ],
 }
