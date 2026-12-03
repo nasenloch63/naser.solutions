@@ -8,7 +8,8 @@ import type { FeedbackMessage } from '@/lib/portal-copy'
 import { randomUUID } from 'node:crypto'
 import { head } from '@vercel/blob'
 import { getPortalUser } from '@/lib/portal-session'
-import { MAX_PROJECT_ATTACHMENTS, ownsAttachmentPath, parseSubmittedAttachments, validateAttachment } from '@/lib/feedback-attachments'
+import { MAX_PROJECT_ATTACHMENTS, attachmentContentType, ownsAttachmentPath, parseSubmittedAttachments, validateAttachment } from '@/lib/feedback-attachments'
+import { statLocalAttachment } from '@/lib/local-storage'
 import { sendFeedbackNotification } from '@/lib/feedback-email'
 
 export type FeedbackState = { message: FeedbackMessage | ''; success: boolean }
@@ -46,10 +47,24 @@ export async function saveClientFeedback(
     const attachments = []
     for (const file of fresh) {
       if (!ownsAttachmentPath(file.pathname, String(projectId))) return { success: false, message: 'attachmentUploadError' }
-      const blob = await head(file.pathname, { token: process.env.BLOB_READ_WRITE_TOKEN })
-      if (blob.pathname !== file.pathname || !new URL(blob.url).hostname.endsWith('.private.blob.vercel-storage.com') || validateAttachment({ name: file.name, size: blob.size, type: blob.contentType })) return { success: false, message: 'attachmentUploadError' }
+      let size: number
+      let mimeType: string
+      const local = await statLocalAttachment(file.pathname)
+      if (local) {
+        const expectedType = attachmentContentType(file.pathname)
+        if (!expectedType || validateAttachment({ name: file.name, size: local.size, type: expectedType })) return { success: false, message: 'attachmentUploadError' }
+        size = local.size
+        mimeType = expectedType
+      } else if (process.env.BLOB_READ_WRITE_TOKEN) {
+        const blob = await head(file.pathname, { token: process.env.BLOB_READ_WRITE_TOKEN })
+        if (blob.pathname !== file.pathname || !new URL(blob.url).hostname.endsWith('.private.blob.vercel-storage.com') || validateAttachment({ name: file.name, size: blob.size, type: blob.contentType })) return { success: false, message: 'attachmentUploadError' }
+        size = blob.size
+        mimeType = blob.contentType
+      } else {
+        return { success: false, message: 'attachmentUploadError' }
+      }
       const id = randomUUID()
-      attachments.push({ id, name: file.name, blobPath: file.pathname, mimeType: blob.contentType, size: blob.size, requestNote: cleanFeedback, submittedAt: new Date().toISOString(), downloadUrl: `/portal/attachments/${project.id}/${id}` })
+      attachments.push({ id, name: file.name, blobPath: file.pathname, mimeType, size, requestNote: cleanFeedback, submittedAt: new Date().toISOString(), downloadUrl: `/portal/attachments/${project.id}/${id}` })
     }
     await payload.update({
       collection: 'client-projects',

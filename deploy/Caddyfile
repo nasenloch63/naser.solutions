@@ -1,0 +1,98 @@
+# Caddyfile for naser-web (185.117.3.118)
+# Automatic Let's Encrypt HTTPS for all domains & subdomains.
+# Deploy to /etc/caddy/Caddyfile and run: sudo systemctl reload caddy
+
+{
+	email info@naser-solutions.de
+}
+
+# --- Main Agency Website + Payload CMS + Client Portal ---
+naser-solutions.de, naser-solution.de, www.naser-solution.de, naser.solutions, www.naser.solutions {
+	redir https://www.naser-solutions.de{uri} permanent
+}
+
+www.naser-solutions.de {
+	encode zstd gzip
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy 127.0.0.1:3000
+}
+
+# --- Client Sites with Own Domains (+ fallback *.naser-solutions.de) ---
+# Note: Own domains auto-activate HTTPS as soon as their A-record points to 185.117.3.118.
+
+haze-chill.naser-solutions.de, haze-chill.com, www.haze-chill.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3001
+}
+
+glace14.naser-solutions.de, glace14.com, www.glace14.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3003
+}
+
+tylers-designerz.naser-solutions.de, tylers-designers.de, www.tylers-designers.de {
+	encode zstd gzip
+	root * /var/www/sites/bapeboy069-tylers-designerz/dist
+	try_files {path} /index.html
+	file_server
+}
+
+# Placeholder for joes-garage.net (uncomment once repo/port is added):
+# joes-garage.net, www.joes-garage.net {
+# 	encode zstd gzip
+# 	reverse_proxy 127.0.0.1:3007
+# }
+
+# --- Demo / Project Sites (Next.js via PM2) ---
+
+haze-chill-demo.naser-solutions.de {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3002
+}
+
+dhv-kassel.naser-solutions.de {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3004
+}
+
+kgauto.naser-solutions.de {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3005
+}
+
+foodspottanger.naser-solutions.de {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3006
+}
+
+# --- Static Sites (0 MB RAM, served directly by Caddy) ---
+
+svetlanascakes.naser-solutions.de {
+	encode zstd gzip
+	root * /var/www/sites/svetlanascakes/dist
+	try_files {path} /index.html
+	file_server
+}
+
+casa-manolo.naser-solutions.de {
+	encode zstd gzip
+	root * /var/www/sites/casa-manolo/dist
+	try_files {path} {path}/ /index.html
+	file_server
+}
+
+verdi.naser-solutions.de {
+	encode zstd gzip
+	root * /var/www/sites/verdi/dist
+	try_files {path} {path}/ /index.html
+	file_server
+}
+
+kassel-united.naser-solutions.de {
+	encode zstd gzip
+	root * /var/www/sites/kassel-united
+	try_files {path} {path}/ /index.html
+	file_server
+}

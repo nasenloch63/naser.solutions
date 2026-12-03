@@ -25,8 +25,8 @@ const assets = [
 ]
 
 async function run() {
-  if (process.env.VERCEL_ENV !== 'production') { console.info('Portfolio import: skipped outside production.'); return }
-  if (!process.env.DATABASE_URL || !process.env.BLOB_READ_WRITE_TOKEN) throw new Error('CMS database and media storage are required for portfolio import.')
+  if (process.env.VERCEL_ENV !== 'production' && process.env.RUN_PORTFOLIO_IMPORT !== 'true') { console.info('Portfolio import: skipped outside production.'); return }
+  if (!process.env.DATABASE_URL) throw new Error('CMS database is required for portfolio import.')
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 15000, max: 1 })
   const connection = await pool.connect().catch(async (error: unknown) => {
     await pool.end()

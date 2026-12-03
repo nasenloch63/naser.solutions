@@ -3,12 +3,47 @@
 import { useActionState, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ExternalLink, FileText, LogOut, Paperclip, Send, X } from 'lucide-react'
-import { upload } from '@vercel/blob/client'
 import { saveClientFeedback, type FeedbackState } from '@/app/portal/actions'
 import { usePortalCopy } from '@/components/portal-language-switcher'
-import { ATTACHMENT_ACCEPT, MAX_ATTACHMENTS_PER_SUBMISSION, MAX_PROJECT_ATTACHMENTS, attachmentContentType, attachmentPath, formatAttachmentSize, validateAttachment, type AttachmentError, type PortalAttachment, type SubmittedAttachment } from '@/lib/feedback-attachments'
+import { ATTACHMENT_ACCEPT, MAX_ATTACHMENTS_PER_SUBMISSION, MAX_PROJECT_ATTACHMENTS, attachmentPath, formatAttachmentSize, validateAttachment, type AttachmentError, type PortalAttachment, type SubmittedAttachment } from '@/lib/feedback-attachments'
 
 const initialState: FeedbackState = { message: '', success: false }
+
+function uploadAttachmentFile(
+  projectId: string,
+  pathname: string,
+  file: File,
+  onProgress: (percentage: number) => void,
+): Promise<{ pathname: string }> {
+  return new Promise((resolve, reject) => {
+    const body = new FormData()
+    body.set('projectId', projectId)
+    body.set('pathname', pathname)
+    body.set('file', file)
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', '/api/portal/attachments/upload')
+    xhr.withCredentials = true
+    xhr.upload.onprogress = event => {
+      if (event.lengthComputable && event.total > 0) {
+        onProgress((event.loaded / event.total) * 100)
+      }
+    }
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const parsed = JSON.parse(xhr.responseText) as { pathname?: string }
+          if (typeof parsed.pathname === 'string') {
+            resolve({ pathname: parsed.pathname })
+            return
+          }
+        } catch {}
+      }
+      reject(new Error('Upload failed'))
+    }
+    xhr.onerror = () => reject(new Error('Upload failed'))
+    xhr.send(body)
+  })
+}
 
 export function FeedbackForm({ projectId, initialFeedback, attachments }: { projectId: string; initialFeedback: string; attachments: PortalAttachment[] }) {
   const copy = usePortalCopy()
@@ -26,13 +61,13 @@ export function FeedbackForm({ projectId, initialFeedback, attachments }: { proj
         let saved = uploaded.current.get(file)
         if (!saved) {
           setProgress(Math.round(index / files.length * 100))
-          const blob = await upload(attachmentPath(projectId, crypto.randomUUID(), file.name), file, {
-            access: 'private', handleUploadUrl: '/api/portal/attachments/upload',
-            contentType: attachmentContentType(file.name), multipart: file.size > 8 * 1024 * 1024,
-            clientPayload: JSON.stringify({ projectId, name: file.name, size: file.size, type: attachmentContentType(file.name) }),
-            onUploadProgress: ({ percentage }) => setProgress(Math.round((index + percentage / 100) / files.length * 100)),
-          })
-          saved = { pathname: blob.pathname, name: file.name }
+          const uploadedFile = await uploadAttachmentFile(
+            projectId,
+            attachmentPath(projectId, crypto.randomUUID(), file.name),
+            file,
+            percentage => setProgress(Math.round((index + percentage / 100) / files.length * 100)),
+          )
+          saved = { pathname: uploadedFile.pathname, name: file.name }
           uploaded.current.set(file, saved)
         }
         submitted.push(saved)

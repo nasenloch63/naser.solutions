@@ -2,6 +2,7 @@ import type { CollectionConfig, GlobalConfig } from 'payload'
 import { APIError } from 'payload'
 import { pageBlocks } from './blocks'
 import { websiteMediaRead } from './media-access'
+import { mediaStorageDir } from '../lib/local-storage'
 
 type CMSUser = { id: number | string; role?: 'admin' | 'editor' | 'client' } | null
 
@@ -69,6 +70,7 @@ export const Media: CollectionConfig = {
     if ((operation === 'create' || operation === 'update') && req.file && req.file.size > 4 * 1024 * 1024) throw new APIError('Bitte eine Datei mit höchstens 4 MB hochladen.', 400)
   }] },
   upload: {
+    staticDir: mediaStorageDir(),
     mimeTypes: ['image/*', 'video/*', 'application/pdf'],
     imageSizes: [
       { name: 'thumbnail', width: 400, height: 300, position: 'centre' },
