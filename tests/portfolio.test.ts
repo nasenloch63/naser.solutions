@@ -59,7 +59,7 @@ test('demo sites and partner grid retains all entries, assets, and translations'
     [
       'https://kvp-helsa.dovare.de/',
       'https://verdi-beta.vercel.app/',
-      'https://v0-tylers-designerz-website.vercel.app/',
+      'https://www.tylers-designers.de/',
       'https://v0-luxury-street-chic-website.vercel.app/',
       'https://v0-donation-website-for-al-salam.vercel.app/',
       'https://www.dovare.de/',

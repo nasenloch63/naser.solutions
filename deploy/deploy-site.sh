@@ -34,9 +34,9 @@ git reset --hard "origin/${DEFAULT_BRANCH}"
 if [[ -f "package.json" ]]; then
   echo "==> Installing dependencies for ${PROJECT}..."
   if [[ -f "package-lock.json" ]]; then
-    npm ci --include=optional
+    npm ci --include=dev --include=optional
   else
-    npm install
+    npm install --include=dev
   fi
 
   if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.build ? 0 : 1)"; then

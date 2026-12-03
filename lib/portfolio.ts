@@ -38,5 +38,7 @@ export function localizedText(value: LocalizedText, language: Language): string 
 }
 export function selectPortfolio(projects: PortfolioProject[], selection?: PortfolioSection['selection']) {
   const ids = selection?.length ? new Set(selection.map(item => String(typeof item === 'object' ? item.id : item))) : null
-  return projects.filter(project => !ids || ids.has(String(project.id))).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.id).localeCompare(String(b.id), undefined, { numeric: true }))
+  return projects
+    .filter(project => !project.url.toLowerCase().includes('crypto-news') && (!ids || ids.has(String(project.id))))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.id).localeCompare(String(b.id), undefined, { numeric: true }))
 }

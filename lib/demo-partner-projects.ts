@@ -599,10 +599,10 @@ export const demoPartnerProjects: DemoPartnerProject[] = [
     title: mapLocalized(tylersDesignerzCopy, 'title'),
     description: mapLocalized(tylersDesignerzCopy, 'description'),
     badge: mapLocalized(tylersDesignerzCopy, 'badge'),
-    url: 'https://v0-tylers-designerz-website.vercel.app/',
-    tags: ['Demo-Site', 'Creator Page', 'Webshop', 'bapeboy069'],
+    url: 'https://www.tylers-designers.de/',
+    tags: ['Webshop', 'Streetwear', 'Fashion', 'Webdesign'],
     image: '/projects/tylers-designerz.jpg',
-    alt: 'Tylers Designerz / bapeboy069 – Creator Page & Streetwear Webshop Demo',
+    alt: 'Tylers Designers – Streetwear Webshop (tylers-designers.de)',
   },
   {
     id: 'awd-shop',
