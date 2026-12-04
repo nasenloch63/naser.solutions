@@ -104,6 +104,6 @@ verdi.naser-solutions.de {
 kassel-united.naser-solutions.de, kassel-united.de, www.kassel-united.de {
 	encode zstd gzip
 	root * /var/www/sites/kassel-united
-	try_files {path} {path}/ /index.html
+	try_files {path} {path}.html {path}/ /index.html
 	file_server
 }
