@@ -2,7 +2,7 @@ import { supportedLanguages, type Language } from './language'
 import type { PortfolioProject, PortfolioSecondaryLink } from './portfolio'
 
 export function isHazeChillKarteUrl(url: string): boolean {
-  return /^https?:\/\/(?:haze-chill-karte\.vercel\.app|karte\.haze-chill\.com)(?:\/|$)/i.test(url.trim())
+  return /^https?:\/\/(?:haze-chill-karte\.vercel\.app|karte\.haze-chill\.com|(?:qr\.haze|qr-haze|team\.haze|team-haze|qr-code-expo)\.naser-solutions\.de)(?:\/|$)/i.test(url.trim())
 }
 
 export const hazeChillKarteBadge: Record<Language, string> = {
@@ -100,7 +100,7 @@ export const hazeChillKarteProject: PortfolioProject = {
   id: 'haze-chill-karte',
   title: Object.fromEntries(supportedLanguages.map(language => [language, hazeChillKarteCopy[language].title])),
   description: Object.fromEntries(supportedLanguages.map(language => [language, hazeChillKarteCopy[language].description])),
-  url: 'https://haze-chill-karte.vercel.app/',
+  url: 'https://qr.haze.naser-solutions.de/speisekarte',
   category: 'gastro',
   tags: ['CustomOS', 'QRcode_expo', 'Expo · iOS/Android/Web', 'Haze & Chill'],
   image: '/projects/haze-chill-karte.jpg',

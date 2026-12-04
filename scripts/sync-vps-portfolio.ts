@@ -6,7 +6,7 @@ const ORDER_BY_URL_PATTERN: Array<[string, number]> = [
   ['%glace14.com%', 3],
   ['%joes-garage.net%', 4],
   ['%westfalenhelp%', 5],
-  ['%haze-chill-karte%', 6],
+  ['%qr.haze.naser-solutions.de%', 6],
   ['/CMS', 7],
   ['%instagram.com%', 8],
 ]
@@ -21,6 +21,14 @@ async function run() {
       `DELETE FROM payload.projects WHERE lower(slug) LIKE '%crypto-news%' OR lower(url) LIKE '%crypto-news%' RETURNING id, slug, url`,
     )
     console.info(`Deleted ${deleted.rowCount ?? 0} crypto-news project(s).`)
+
+    const updatedQr = await pool.query(
+      `UPDATE payload.projects SET url = $1 WHERE url ILIKE '%haze-chill-karte%' OR url ILIKE '%karte.haze-chill.com%' RETURNING id, slug, url`,
+      ['https://qr.haze.naser-solutions.de/speisekarte'],
+    )
+    if (updatedQr.rowCount) {
+      console.info(`Updated QRcode_expo URL to https://qr.haze.naser-solutions.de/speisekarte`)
+    }
 
     for (const [pattern, order] of ORDER_BY_URL_PATTERN) {
       const updated = await pool.query(
