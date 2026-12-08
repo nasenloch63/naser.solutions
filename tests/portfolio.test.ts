@@ -60,7 +60,8 @@ test('demo sites and partner grid retains all entries, assets, and translations'
     demoPartnerProjects.map(project => project.url),
     [
       'https://kvp-helsa.dovare.de/',
-      'https://verdi-beta.vercel.app/',
+      'https://verdi.naser-solutions.de/',
+      'https://casa-manolo.naser-solutions.de/',
       'https://www.tylers-designers.de/',
       'https://v0-luxury-street-chic-website.vercel.app/',
       'https://v0-donation-website-for-al-salam.vercel.app/',

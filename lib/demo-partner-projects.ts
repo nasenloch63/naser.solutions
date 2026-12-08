@@ -196,6 +196,89 @@ const verdiBetaCopy: DemoEntryCopy = {
   },
 }
 
+const casaManoloCopy: DemoEntryCopy = {
+  de: {
+    badge: 'Demo-Site · Gastronomie',
+    title: 'Casa Manolo Segundo Kassel – Demo-Site',
+    description: 'Premium-Webauftritt für das spanische Spezialitäten-Restaurant Casa Manolo Segundo in Kassel-Mitte: mit interaktiver Tapas- & Getränkekarte, 50-Weine-Sektion, Paella-Vorbestellung und nahtloser OpenTable-Tischreservierung.',
+  },
+  en: {
+    badge: 'Demo Site · Hospitality',
+    title: 'Casa Manolo Segundo Kassel – Demo site',
+    description: 'Premium website concept for Spanish tapas restaurant Casa Manolo Segundo in Kassel featuring an interactive digital menu, 50 Spanish wines section, Paella pre-order flow and seamless OpenTable table reservation.',
+  },
+  fr: {
+    badge: 'Site démo · Gastronomie',
+    title: 'Casa Manolo Segundo Kassel – Site démo',
+    description: 'Site vitrine haut de gamme pour le restaurant espagnol Casa Manolo Segundo à Kassel : carte interactive de tapas, sélection de 50 vins, précommande de paella et réservation OpenTable intégrée.',
+  },
+  ar: {
+    badge: 'موقع تجريبي · مطاعم',
+    title: 'Casa Manolo Segundo Kassel – موقع تجريبي',
+    description: 'موقع فاخر لمطعم التاباس الإسباني Casa Manolo Segundo في كاسل يضم قائمة طعام تفاعلية، قسم 50 نبيذاً إسبانياً، طلب الباييلا المسبق وحجز الطاولات عبر OpenTable.',
+  },
+  th: {
+    badge: 'เว็บไซต์เดโม · ร้านอาหาร',
+    title: 'Casa Manolo Segundo Kassel – เว็บไซต์เดโม',
+    description: 'เว็บไซต์ระดับพรีเมียมสำหรับร้านอาหารสเปน Casa Manolo Segundo ใน Kassel พร้อมเมนูดิจิทัลแบบโต้ตอบ ไวน์สเปน 50 ชนิด การสั่งจองปาเอย่าล่วงหน้า และระบบจองโต๊ะ OpenTable',
+  },
+  hi: {
+    badge: 'डेमो साइट · रेस्तरां',
+    title: 'Casa Manolo Segundo Kassel – डेमो साइट',
+    description: 'कैसेल में स्पैनिश तापास रेस्तरां Casa Manolo Segundo के लिए प्रीमियम वेबसाइट: इंटरैक्टिव डिजिटल मेन्यू, 50 स्पैनिश वाइन, पएला प्री-ऑर्डर और OpenTable टेबल बुकिंग।',
+  },
+  tr: {
+    badge: 'Demo Site · Gastronomi',
+    title: 'Casa Manolo Segundo Kassel – Demo site',
+    description: 'Kassel’deki İspanyol tapas restoranı Casa Manolo Segundo için premium web sitesi: etkileşimli dijital menü, 50 İspanyol şarabı, Paella ön siparişi ve OpenTable masa rezervasyonu.',
+  },
+  sq: {
+    badge: 'Faqe demo · Gastronomi',
+    title: 'Casa Manolo Segundo Kassel – Faqe demo',
+    description: 'Faqe premium për restorantin spanjoll Casa Manolo Segundo në Kassel: menu interaktive tapas, 50 verëra spanjolle, porosi paraprake për paella dhe rezervim tavoline me OpenTable.',
+  },
+  ru: {
+    badge: 'Демо-сайт · Гастрономия',
+    title: 'Casa Manolo Segundo Kassel – Демо-сайт',
+    description: 'Премиальный сайт для испанского тапас-ресторана Casa Manolo Segundo в Касселе: интерактивное меню, 50 испанских вин, предзаказ паэльи и бронирование столиков через OpenTable.',
+  },
+  es: {
+    badge: 'Sitio demo · Gastronomía',
+    title: 'Casa Manolo Segundo Kassel – Sitio demo',
+    description: 'Web premium para el restaurante español Casa Manolo Segundo en Kassel: carta digital interactiva de tapas, selección de 50 vinos, reserva previa de paella y reservas con OpenTable.',
+  },
+  it: {
+    badge: 'Sito demo · Gastronomia',
+    title: 'Casa Manolo Segundo Kassel – Sito demo',
+    description: 'Sito premium per il ristorante spagnolo Casa Manolo Segundo a Kassel: menu digitale interattivo, 50 vini spagnoli, preordine paella e prenotazione tavoli integrata con OpenTable.',
+  },
+  uk: {
+    badge: 'Демо-сайт · Гастрономія',
+    title: 'Casa Manolo Segundo Kassel – Демо-сайт',
+    description: 'Преміальний сайт для іспанського тапас-ресторану Casa Manolo Segundo у Касселі: інтерактивне меню, 50 іспанських вин, попереднє замовлення паельї та бронювання через OpenTable.',
+  },
+  el: {
+    badge: 'Demo Site · Γαστρονομία',
+    title: 'Casa Manolo Segundo Kassel – Demo site',
+    description: 'Premium ιστοσελίδα για το ισπανικό εστιατόριο Casa Manolo Segundo στο Kassel με διαδραστικό μενού τάπας, 50 κρασιά, προπαραγγελία παέγια και κράτηση τραπεζιού μέσω OpenTable.',
+  },
+  pt: {
+    badge: 'Site demo · Gastronomia',
+    title: 'Casa Manolo Segundo Kassel – Site demo',
+    description: 'Website premium para o restaurante espanhol Casa Manolo Segundo em Kassel: ementa digital interativa, 50 vinhos espanhóis, pré-encomenda de paella e reserva integrada OpenTable.',
+  },
+  zh: {
+    badge: '演示站点 · 餐饮',
+    title: 'Casa Manolo Segundo Kassel – 演示网站',
+    description: '卡塞尔西班牙塔帕斯餐厅 Casa Manolo Segundo 高端展示网站：交互式数字菜单、50款西班牙葡萄酒、海鲜饭预订与 OpenTable 在线订座。',
+  },
+  ja: {
+    badge: 'デモサイト・グルメ',
+    title: 'Casa Manolo Segundo Kassel – デモサイト',
+    description: 'カッセルのスペイン・タパスレストラン Casa Manolo Segundo のプレミアムサイト。インタラクティブメニュー、50種のスペインワイン、パエリア事前予約、OpenTable予約連携を搭載。',
+  },
+}
+
 const dovareCopy: DemoEntryCopy = {
   de: {
     badge: 'Partner · Im Aufbau',
@@ -589,10 +672,20 @@ export const demoPartnerProjects: DemoPartnerProject[] = [
     title: mapLocalized(verdiBetaCopy, 'title'),
     description: mapLocalized(verdiBetaCopy, 'description'),
     badge: mapLocalized(verdiBetaCopy, 'badge'),
-    url: 'https://verdi-beta.vercel.app/',
+    url: 'https://verdi.naser-solutions.de/',
     tags: ['Demo-Site', 'Beta', 'Gastronomie', 'Webdesign'],
     image: '/projects/verdi-beta.jpg',
     alt: 'Ristorante Verdi Pizzeria in Hessisch Lichtenau – Aktuelle Demo-Website',
+  },
+  {
+    id: 'casa-manolo',
+    title: mapLocalized(casaManoloCopy, 'title'),
+    description: mapLocalized(casaManoloCopy, 'description'),
+    badge: mapLocalized(casaManoloCopy, 'badge'),
+    url: 'https://casa-manolo.naser-solutions.de/',
+    tags: ['Demo-Site', 'Gastronomie', 'OpenTable', 'Webdesign'],
+    image: '/projects/casa-manolo.jpg',
+    alt: 'Casa Manolo Segundo in Kassel – Spanisches Spezialitäten-Restaurant Demo-Website',
   },
   {
     id: 'tylers-designerz',
