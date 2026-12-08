@@ -102,13 +102,21 @@ function ProjectThumbnail({ url, title }: { url: string; title: string }) {
   )
 }
 
+function withDailyPreviewBucket(src: string): string {
+  if (!src.startsWith("/projects/") || src.endsWith(".svg")) return src
+  const dayBucket = new Date().toISOString().slice(0, 10).replace(/-/g, "")
+  return `${src}${src.includes("?") ? "&" : "?"}v=${dayBucket}`
+}
+
 function StaticThumbnail({ src, alt }: { src: string; alt: string }) {
+  const isLivePreview = src.startsWith("/projects/") && !src.endsWith(".svg")
   return (
     <div className="absolute inset-0 bg-zinc-900">
       <Image
-        src={src}
+        src={withDailyPreviewBucket(src)}
         alt={alt}
         fill
+        unoptimized={isLivePreview}
         sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
         className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
       />

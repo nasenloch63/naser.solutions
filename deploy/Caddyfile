@@ -56,11 +56,6 @@ dhv-kassel.naser-solutions.de, dhvkassel.de, www.dhvkassel.de {
 	reverse_proxy 127.0.0.1:3004
 }
 
-kgauto.naser-solutions.de {
-	encode zstd gzip
-	reverse_proxy 127.0.0.1:3005
-}
-
 # --- Haze & Chill QRcode_expo (hosted 100% on naser-solutions.de) ---
 
 team.haze.naser-solutions.de, team-haze.naser-solutions.de, qr-code-expo.naser-solutions.de {
@@ -96,13 +91,6 @@ qr.haze.naser-solutions.de, qr-haze.naser-solutions.de {
 }
 
 # --- Static Sites (0 MB RAM, served directly by Caddy) ---
-
-svetlanascakes.naser-solutions.de {
-	encode zstd gzip
-	root * /var/www/sites/svetlanascakes/dist
-	try_files {path} /index.html
-	file_server
-}
 
 casa-manolo.naser-solutions.de {
 	encode zstd gzip

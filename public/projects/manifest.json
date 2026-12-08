@@ -1,0 +1,78 @@
+{
+  "updatedAt": "2026-12-08T14:38:28.291Z",
+  "intervalHours": 24,
+  "items": {
+    "haze-chill-website": {
+      "url": "https://www.haze-chill.com/",
+      "updatedAt": "2026-12-08T14:37:33.137Z",
+      "bytes": 141802,
+      "source": "chrome"
+    },
+    "haze-chill-karte": {
+      "url": "https://qr.haze.naser-solutions.de/speisekarte",
+      "updatedAt": "2026-12-08T14:37:37.866Z",
+      "bytes": 58100,
+      "source": "chrome"
+    },
+    "studio-glace": {
+      "url": "https://www.glace14.com/",
+      "updatedAt": "2026-12-08T14:37:41.951Z",
+      "bytes": 91181,
+      "source": "chrome"
+    },
+    "kassel-united": {
+      "url": "https://www.kassel-united.de/",
+      "updatedAt": "2026-12-08T14:37:45.200Z",
+      "bytes": 110467,
+      "source": "chrome"
+    },
+    "westfalen-help": {
+      "url": "https://www.westfalenhelp.de/",
+      "updatedAt": "2026-12-08T14:37:48.491Z",
+      "bytes": 131914,
+      "source": "chrome"
+    },
+    "verdi-beta": {
+      "url": "https://verdi.naser-solutions.de/",
+      "updatedAt": "2026-12-08T14:37:57.388Z",
+      "bytes": 195794,
+      "source": "chrome"
+    },
+    "casa-manolo": {
+      "url": "https://casa-manolo.naser-solutions.de/",
+      "updatedAt": "2026-12-08T14:38:01.647Z",
+      "bytes": 123065,
+      "source": "chrome"
+    },
+    "tylers-designerz": {
+      "url": "https://www.tylers-designers.de/",
+      "updatedAt": "2026-12-08T14:38:15.551Z",
+      "bytes": 245435,
+      "source": "chrome"
+    },
+    "awd-shop": {
+      "url": "https://v0-luxury-street-chic-website.vercel.app/",
+      "updatedAt": "2026-12-08T14:38:17.634Z",
+      "bytes": 12104,
+      "source": "chrome"
+    },
+    "al-salam": {
+      "url": "https://v0-donation-website-for-al-salam.vercel.app/",
+      "updatedAt": "2026-12-08T14:38:19.695Z",
+      "bytes": 12052,
+      "source": "chrome"
+    },
+    "dovare": {
+      "url": "https://www.dovare.de/",
+      "updatedAt": "2026-12-08T14:38:23.660Z",
+      "bytes": 79783,
+      "source": "chrome"
+    },
+    "nextstep-agency": {
+      "url": "https://www.nextstepagency.de/",
+      "updatedAt": "2026-12-08T14:38:28.290Z",
+      "bytes": 184310,
+      "source": "chrome"
+    }
+  }
+}

@@ -10,7 +10,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "start": "next start",
     "cms:generate": "payload generate:importmap && payload generate:types",
-    "cms:seed": "payload run scripts/seed-cms.ts"
+    "cms:seed": "payload run scripts/seed-cms.ts",
+    "thumbnails:refresh": "node scripts/refresh-thumbnails.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.86.0",
