@@ -65,6 +65,9 @@ export const THUMBNAIL_TARGETS = [
   { slug: "kvp-helsa", url: "https://kvp-helsa.dovare.de/" },
   { slug: "verdi-beta", url: "https://verdi.naser-solutions.de/" },
   { slug: "casa-manolo", url: "https://casa-manolo.naser-solutions.de/" },
+  { slug: "anyas-glambar", url: "https://anyas-glambar.185-117-3-118.sslip.io/", preferMicrolink: true },
+  { slug: "four-twenty-offenbach", url: "https://420-offenbach.185-117-3-118.sslip.io/", preferMicrolink: true },
+  { slug: "hazy-days-offenbach", url: "https://hazy-days.185-117-3-118.sslip.io/", preferMicrolink: true },
   { slug: "tylers-designerz", url: "https://www.tylers-designers.de/" },
   { slug: "dovare", url: "https://www.dovare.de/" },
   { slug: "nextstep-agency", url: "https://www.nextstepagency.de/" },
@@ -139,9 +142,34 @@ async function fetchWithTimeout(url, timeoutMs = 15_000) {
   }
 }
 
-async function captureViaApi(url) {
+async function captureViaMicrolink(encoded) {
+  const ml = await fetchWithTimeout(
+    `https://api.microlink.io/?url=${encoded}&screenshot=true&meta=false&viewport.width=1280&viewport.height=720&waitForTimeout=4000`,
+    25_000
+  )
+  if (ml && ml.ok) {
+    const json = await ml.json().catch(() => null)
+    const imgUrl = json?.data?.screenshot?.url
+    if (imgUrl) {
+      const imgRes = await fetchWithTimeout(imgUrl, 20_000)
+      if (imgRes && imgRes.ok) {
+        const buf = Buffer.from(await imgRes.arrayBuffer())
+        if (buf.byteLength >= MIN_VALID_BYTES) return buf
+      }
+    }
+  }
+  return null
+}
+
+async function captureViaApi(url, { preferMicrolink = false } = {}) {
   const encoded = encodeURIComponent(url)
   const bucket = Math.floor(Date.now() / (12 * 3600 * 1000))
+
+  if (preferMicrolink) {
+    const mlBuf = await captureViaMicrolink(encoded)
+    if (mlBuf) return mlBuf
+  }
+
   const endpoints = [
     `https://image.thum.io/get/width/1280/crop/720/noanimate/maxAge/12/${url}`,
     `https://s0.wordpress.com/mshots/v1/${encoded}?w=1280&h=720&v=${bucket}`,
@@ -156,20 +184,9 @@ async function captureViaApi(url) {
     if (buf.byteLength >= MIN_VALID_BYTES) return buf
   }
 
-  const ml = await fetchWithTimeout(
-    `https://api.microlink.io/?url=${encoded}&screenshot=true&meta=false&viewport.width=1280&viewport.height=720`,
-    18_000
-  )
-  if (ml && ml.ok) {
-    const json = await ml.json().catch(() => null)
-    const imgUrl = json?.data?.screenshot?.url
-    if (imgUrl) {
-      const imgRes = await fetchWithTimeout(imgUrl, 15_000)
-      if (imgRes && imgRes.ok) {
-        const buf = Buffer.from(await imgRes.arrayBuffer())
-        if (buf.byteLength >= MIN_VALID_BYTES) return buf
-      }
-    }
+  if (!preferMicrolink) {
+    const mlBuf = await captureViaMicrolink(encoded)
+    if (mlBuf) return mlBuf
   }
 
   return null
@@ -216,7 +233,7 @@ async function main() {
     }
 
     if (!rawBuffer || rawBuffer.byteLength < MIN_VALID_BYTES) {
-      rawBuffer = await captureViaApi(target.url)
+      rawBuffer = await captureViaApi(target.url, { preferMicrolink: Boolean(target.preferMicrolink) })
       source = "api"
     }
 

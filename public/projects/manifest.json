@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:38:28.291Z",
+  "updatedAt": "2026-12-18T17:50:35.903Z",
   "intervalHours": 24,
   "items": {
     "haze-chill-website": {
@@ -73,6 +73,24 @@
       "updatedAt": "2026-12-08T14:38:28.290Z",
       "bytes": 184310,
       "source": "chrome"
+    },
+    "hazy-days-offenbach": {
+      "url": "https://hazy-days.185-117-3-118.sslip.io/",
+      "updatedAt": "2026-12-18T17:50:35.903Z",
+      "bytes": 248639,
+      "source": "microlink"
+    },
+    "anyas-glambar": {
+      "url": "https://anyas-glambar.185-117-3-118.sslip.io/",
+      "updatedAt": "2026-12-18T17:50:35.903Z",
+      "bytes": 76088,
+      "source": "microlink"
+    },
+    "four-twenty-offenbach": {
+      "url": "https://420-offenbach.185-117-3-118.sslip.io/",
+      "updatedAt": "2026-12-18T17:50:35.903Z",
+      "bytes": 168744,
+      "source": "microlink"
     }
   }
 }

@@ -279,6 +279,255 @@ const casaManoloCopy: DemoEntryCopy = {
   },
 }
 
+const anyasGlambarCopy: DemoEntryCopy = {
+  de: {
+    badge: 'Demo-Site · Beauty & Academy',
+    title: 'Anyas Glambar Mannheim – Demo-Site',
+    description: 'Edler Webauftritt für Anyas Glambar in den Mannheimer Quadraten: mit Leistungsübersicht für Wimpernverlängerung, Aqua Facial, Make-up & Diodenlaser, zertifizierter Wimpern-Academy und Dark/Light-Mode.',
+  },
+  en: {
+    badge: 'Demo Site · Beauty & Academy',
+    title: 'Anyas Glambar Mannheim – Demo site',
+    description: 'Elegant website concept for Anyas Glambar in Mannheim featuring eyelash extensions, Aqua Facial, make-up & diode laser treatments, certified lash academy courses and dark/light mode.',
+  },
+  fr: {
+    badge: 'Site démo · Beauté & Academy',
+    title: 'Anyas Glambar Mannheim – Site démo',
+    description: 'Site élégant pour Anyas Glambar à Mannheim : extensions de cils, Aqua Facial, maquillage, épilation laser diode, formations certifiées Lash Academy et mode sombre/clair.',
+  },
+  ar: {
+    badge: 'موقع تجريبي · تجميل وأكاديمية',
+    title: 'Anyas Glambar Mannheim – موقع تجريبي',
+    description: 'موقع أنيق لـ Anyas Glambar في مانهايم يعرض خدمات تركيب الرموش وAqua Facial والمكياج وإزالة الشعر بالليزر ودورات الأكاديمية المعتمدة مع الوضع الداكن والفاتح.',
+  },
+  th: {
+    badge: 'เว็บไซต์เดโม · ความงามและอะคาเดมี',
+    title: 'Anyas Glambar Mannheim – เว็บไซต์เดโม',
+    description: 'เว็บไซต์ระดับพรีเมียมสำหรับ Anyas Glambar ใน Mannheim ครบทั้งบริการต่อขนตา Aqua Facial แต่งหน้า เลเซอร์กำจัดขน และคอร์สสอนต่อขนตาพร้อมใบรับรอง รวมถึงโหมดมืด/สว่าง',
+  },
+  hi: {
+    badge: 'डेमो साइट · ब्यूटी और एकेडमी',
+    title: 'Anyas Glambar Mannheim – डेमो साइट',
+    description: 'मैनहाइम में Anyas Glambar के लिए प्रीमियम वेबसाइट: आईलैश एक्सटेंशन, एक्वा फेशियल, मेकअप, डायोड लेज़र हेयर रिमूवल, प्रमाणित लैश एकेडमी कोर्स और डार्क/लाइट मोड।',
+  },
+  tr: {
+    badge: 'Demo Site · Güzellik & Akademi',
+    title: 'Anyas Glambar Mannheim – Demo site',
+    description: 'Mannheim’daki Anyas Glambar için şık web sitesi: kirpik uzatma, Aqua Facial, makyaj ve diyot lazer hizmetleri, sertifikalı kirpik akademisi eğitimleri ve karanlık/aydınlık mod.',
+  },
+  sq: {
+    badge: 'Faqe demo · Bukuri & Akademi',
+    title: 'Anyas Glambar Mannheim – Faqe demo',
+    description: 'Faqe elegante për Anyas Glambar në Mannheim me zgjatje qerpikësh, Aqua Facial, grim, epilim me lazer diode, trajnime të certifikuara Lash Academy dhe modalitet të errët/të ndritshëm.',
+  },
+  ru: {
+    badge: 'Демо-сайт · Бьюти и академия',
+    title: 'Anyas Glambar Mannheim – Демо-сайт',
+    description: 'Элегантный сайт для Anyas Glambar в Мангейме: наращивание ресниц, Aqua Facial, макияж, диодный лазер, сертифицированные курсы Lash Academy и тёмная/светлая тема.',
+  },
+  es: {
+    badge: 'Sitio demo · Belleza y Academia',
+    title: 'Anyas Glambar Mannheim – Sitio demo',
+    description: 'Web elegante para Anyas Glambar en Mannheim con extensiones de pestañas, Aqua Facial, maquillaje, depilación láser de diodo, cursos certificados de Lash Academy y modo oscuro/claro.',
+  },
+  it: {
+    badge: 'Sito demo · Beauty & Academy',
+    title: 'Anyas Glambar Mannheim – Sito demo',
+    description: 'Sito raffinato per Anyas Glambar a Mannheim con extension ciglia, Aqua Facial, make-up, laser a diodo, corsi certificati Lash Academy e modalità chiara/scura.',
+  },
+  uk: {
+    badge: 'Демо-сайт · Бʼюті та академія',
+    title: 'Anyas Glambar Mannheim – Демо-сайт',
+    description: 'Елегантний сайт для Anyas Glambar у Мангаймі: нарощування вій, Aqua Facial, макіяж, діодний лазер, сертифіковані курси Lash Academy та темна/світла тема.',
+  },
+  el: {
+    badge: 'Demo Site · Ομορφιά & Ακαδημία',
+    title: 'Anyas Glambar Mannheim – Demo site',
+    description: 'Κομψή ιστοσελίδα για το Anyas Glambar στο Mannheim με extensions βλεφαρίδων, Aqua Facial, μακιγιάζ, διοδικό λέιζερ, πιστοποιημένα σεμινάρια Lash Academy και dark/light mode.',
+  },
+  pt: {
+    badge: 'Site demo · Beleza & Academia',
+    title: 'Anyas Glambar Mannheim – Site demo',
+    description: 'Website elegante para Anyas Glambar em Mannheim com extensão de pestanas, Aqua Facial, maquilhagem, laser de díodo, cursos certificados de Lash Academy e modo escuro/claro.',
+  },
+  zh: {
+    badge: '演示站点 · 美业与学院',
+    title: 'Anyas Glambar Mannheim – 演示网站',
+    description: '曼海姆 Anyas Glambar 高端美业网站：展示美睫、水光护理 Aqua Facial、彩妆与半导体激光脱毛项目、认证美睫学院课程以及深浅色主题切换。',
+  },
+  ja: {
+    badge: 'デモサイト・ビューティー',
+    title: 'Anyas Glambar Mannheim – デモサイト',
+    description: 'マンハイムの Anyas Glambar 向けエレガントサイト。まつげエクステ、アクアフェイシャル、メイク、ダイオードレーザー脱毛、認定ラッシュアカデミー講座とダーク/ライト切替を搭載。',
+  },
+}
+
+const fourTwentyOffenbachCopy: DemoEntryCopy = {
+  de: {
+    badge: 'Demo-Site · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Demo-Site',
+    description: 'Moderner Webauftritt für die Four Twenty 420 Premium Lounge in Offenbach am Main: mit Chesterfield-Atmosphäre, digitaler Getränkekarte, M-Box-Bereich und direkter Online-Tischreservierung.',
+  },
+  en: {
+    badge: 'Demo Site · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Demo site',
+    description: 'Modern website concept for Four Twenty 420 Premium Lounge in Offenbach am Main featuring Chesterfield lounge ambiance, digital drinks menu, M-Box area and direct online table booking.',
+  },
+  fr: {
+    badge: 'Site démo · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Site démo',
+    description: 'Site moderne pour le Four Twenty 420 Premium Lounge à Offenbach : ambiance Chesterfield, carte digitale des boissons, espace M-Box et réservation de table en ligne directe.',
+  },
+  ar: {
+    badge: 'موقع تجريبي · لاونج',
+    title: 'Four Twenty 420 Lounge Offenbach – موقع تجريبي',
+    description: 'موقع عصري لـ Four Twenty 420 Premium Lounge في أوفنباخ يبرز أجواء تشيسترفيلد، قائمة المشروبات الرقمية، منطقة M-Box وحجز الطاولات المباشر عبر الإنترنت.',
+  },
+  th: {
+    badge: 'เว็บไซต์เดโม · เลานจ์',
+    title: 'Four Twenty 420 Lounge Offenbach – เว็บไซต์เดโม',
+    description: 'เว็บไซต์สไตล์โมเดิร์นสำหรับ Four Twenty 420 Premium Lounge ใน Offenbach พร้อมบรรยากาศโซฟา Chesterfield เมนูเครื่องดื่มดิจิทัล โซน M-Box และระบบจองโต๊ะออนไลน์โดยตรง',
+  },
+  hi: {
+    badge: 'डेमो साइट · लाउंज',
+    title: 'Four Twenty 420 Lounge Offenbach – डेमो साइट',
+    description: 'ऑफ़ेनबाख में Four Twenty 420 Premium Lounge के लिए आधुनिक वेबसाइट: चेस्टरफील्ड लाउंज माहौल, डिजिटल ड्रिंक्स मेन्यू, M-Box ज़ोन और सीधी ऑनलाइन टेबल बुकिंग।',
+  },
+  tr: {
+    badge: 'Demo Site · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Demo site',
+    description: 'Offenbach’taki Four Twenty 420 Premium Lounge için modern web sitesi: Chesterfield lounge atmosferi, dijital içecek menüsü, M-Box alanı ve doğrudan çevrimiçi masa rezervasyonu.',
+  },
+  sq: {
+    badge: 'Faqe demo · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Faqe demo',
+    description: 'Faqe moderne për Four Twenty 420 Premium Lounge në Offenbach: atmosferë Chesterfield, menu digjitale pijesh, zonë M-Box dhe rezervim i drejtpërdrejtë tavoline online.',
+  },
+  ru: {
+    badge: 'Демо-сайт · Лаунж',
+    title: 'Four Twenty 420 Lounge Offenbach – Демо-сайт',
+    description: 'Современный сайт для Four Twenty 420 Premium Lounge в Оффенбахе: атмосфера Chesterfield, цифровое меню напитков, зона M-Box и прямое онлайн-бронирование столиков.',
+  },
+  es: {
+    badge: 'Sitio demo · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Sitio demo',
+    description: 'Web moderna para Four Twenty 420 Premium Lounge en Offenbach con ambiente Chesterfield, carta digital de bebidas, zona M-Box y reserva de mesa online directa.',
+  },
+  it: {
+    badge: 'Sito demo · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Sito demo',
+    description: 'Sito moderno per Four Twenty 420 Premium Lounge a Offenbach con atmosfera Chesterfield, menu digitale dei drink, area M-Box e prenotazione tavoli online diretta.',
+  },
+  uk: {
+    badge: 'Демо-сайт · Лаунж',
+    title: 'Four Twenty 420 Lounge Offenbach – Демо-сайт',
+    description: 'Сучасний сайт для Four Twenty 420 Premium Lounge в Оффенбасі: атмосфера Chesterfield, цифрове меню напоїв, зона M-Box та пряме онлайн-бронювання столиків.',
+  },
+  el: {
+    badge: 'Demo Site · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Demo site',
+    description: 'Σύγχρονη ιστοσελίδα για το Four Twenty 420 Premium Lounge στο Offenbach με ατμόσφαιρα Chesterfield, ψηφιακό μενού ποτών, χώρο M-Box και άμεση online κράτηση τραπεζιού.',
+  },
+  pt: {
+    badge: 'Site demo · Lounge',
+    title: 'Four Twenty 420 Lounge Offenbach – Site demo',
+    description: 'Website moderno para o Four Twenty 420 Premium Lounge em Offenbach com ambiente Chesterfield, carta digital de bebidas, área M-Box e reserva de mesa online direta.',
+  },
+  zh: {
+    badge: '演示站点 · 休闲酒廊',
+    title: 'Four Twenty 420 Lounge Offenbach – 演示网站',
+    description: '奥芬巴赫 Four Twenty 420 Premium Lounge 现代展示网站：切斯特菲尔德沙发氛围、数字饮品单、M-Box 专区以及直接在线订座功能。',
+  },
+  ja: {
+    badge: 'デモサイト・ラウンジ',
+    title: 'Four Twenty 420 Lounge Offenbach – デモサイト',
+    description: 'オッフェンバッハの Four Twenty 420 Premium Lounge 向けモダンサイト。チェスターフィールド空間、デジタルドリンクメニュー、M-Boxエリア、オンライン席予約を搭載。',
+  },
+}
+
+const hazyDaysOffenbachCopy: DemoEntryCopy = {
+  de: {
+    badge: 'Demo-Site · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Demo-Site",
+    description: "Stilvoller Webauftritt für das moderne Rauchercafé & Social Space Haze'y Days in Offenbach am Main: mit PlayStation 5, Massagesesseln, 4-Screen-Sportwand, Drinks & Purize-Zubehör sowie DocNow24-Anbindung.",
+  },
+  en: {
+    badge: 'Demo Site · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Demo site",
+    description: "Stylish website concept for modern smoker lounge & 21+ social space Haze'y Days in Offenbach featuring PlayStation 5, massage chairs, 4-screen sports wall, drinks, Purize accessories and DocNow24 integration.",
+  },
+  fr: {
+    badge: 'Site démo · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Site démo",
+    description: "Site élégant pour le café-lounge et espace social 21+ Haze'y Days à Offenbach : PlayStation 5, fauteuils massants, mur sportif 4 écrans, boissons, accessoires Purize et intégration DocNow24.",
+  },
+  ar: {
+    badge: 'موقع تجريبي · لاونج وألعاب',
+    title: "Haze'y Days Offenbach – موقع تجريبي",
+    description: "موقع عصري لمقهى ومساحة Haze'y Days الاجتماعية في أوفنباخ (21+) يضم PlayStation 5 وكراسي مساج وجدار رياضي بـ 4 شاشات ومشروبات وإكسسوارات Purize وربط DocNow24.",
+  },
+  th: {
+    badge: 'เว็บไซต์เดโม · เลานจ์และเกมมิ่ง',
+    title: "Haze'y Days Offenbach – เว็บไซต์เดโม",
+    description: "เว็บไซต์สไตล์ทันสมัยสำหรับ Haze'y Days ใน Offenbach พื้นที่เลานจ์ 21+ พร้อม PlayStation 5 เก้าอี้นวด จอกีฬา 4 จอ เครื่องดื่ม อุปกรณ์ Purize และการเชื่อมต่อ DocNow24",
+  },
+  hi: {
+    badge: 'डेमो साइट · लाउंज और गेमिंग',
+    title: "Haze'y Days Offenbach – डेमो साइट",
+    description: "ऑफ़ेनबाख में Haze'y Days 21+ सोशल स्पेस और लाउंज के लिए स्टाइलिश वेबसाइट: PlayStation 5, मसाज चेयर, 4-स्क्रीन स्पोर्ट्स वॉल, ड्रिंक्स, Purize एक्सेसरीज़ और DocNow24 इंटीग्रेशन।",
+  },
+  tr: {
+    badge: 'Demo Site · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Demo site",
+    description: "Offenbach’taki 21+ sosyal alan ve lounge Haze'y Days için modern web sitesi: PlayStation 5, masaj koltukları, 4 ekranlı spor duvarı, içecekler, Purize aksesuarları ve DocNow24 entegrasyonu.",
+  },
+  sq: {
+    badge: 'Faqe demo · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Faqe demo",
+    description: "Faqe moderne për lounge-in dhe hapësirën sociale 21+ Haze'y Days në Offenbach me PlayStation 5, kolltuqe masazhi, mur sportiv me 4 ekrane, pije, aksesorë Purize dhe integrim DocNow24.",
+  },
+  ru: {
+    badge: 'Демо-сайт · Лаунж и гейминг',
+    title: "Haze'y Days Offenbach – Демо-сайт",
+    description: "Стильный сайт для современного лаунж-пространства 21+ Haze'y Days в Оффенбахе: PlayStation 5, массажные кресла, спорт-стена с 4 экранами, напитки, аксессуары Purize и интеграция DocNow24.",
+  },
+  es: {
+    badge: 'Sitio demo · Lounge y Gaming',
+    title: "Haze'y Days Offenbach – Sitio demo",
+    description: "Web moderna para el lounge y espacio social 21+ Haze'y Days en Offenbach con PlayStation 5, sillones de masaje, pantalla deportiva de 4 monitores, bebidas, accesorios Purize e integración DocNow24.",
+  },
+  it: {
+    badge: 'Sito demo · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Sito demo",
+    description: "Sito moderno per il lounge e social space 21+ Haze'y Days a Offenbach con PlayStation 5, poltrone massaggianti, parete sportiva a 4 schermi, drink, accessori Purize e integrazione DocNow24.",
+  },
+  uk: {
+    badge: 'Демо-сайт · Лаунж і геймінг',
+    title: "Haze'y Days Offenbach – Демо-сайт",
+    description: "Стильний сайт для сучасного лаунж-простору 21+ Haze'y Days в Оффенбасі: PlayStation 5, масажні крісла, спорт-стіна з 4 екранами, напої, аксесуари Purize та інтеграція DocNow24.",
+  },
+  el: {
+    badge: 'Demo Site · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Demo site",
+    description: "Κομψή ιστοσελίδα για το σύγχρονο lounge & social space 21+ Haze'y Days στο Offenbach με PlayStation 5, πολυθρόνες μασάζ, τοίχο 4 οθονών, ποτά, αξεσουάρ Purize και σύνδεση DocNow24.",
+  },
+  pt: {
+    badge: 'Site demo · Lounge & Gaming',
+    title: "Haze'y Days Offenbach – Site demo",
+    description: "Website moderno para o lounge e espaço social 21+ Haze'y Days em Offenbach com PlayStation 5, cadeiras de massagem, parede desportiva de 4 ecrãs, bebidas, acessórios Purize e integração DocNow24.",
+  },
+  zh: {
+    badge: '演示站点 · 休闲与电竞',
+    title: "Haze'y Days Offenbach – 演示网站",
+    description: "奥芬巴赫 21+ 潮流社交休闲空间 Haze'y Days 展示网站：配备 PlayStation 5、按摩椅、四屏体育墙、饮品、Purize 配件以及 DocNow24 集成服务。",
+  },
+  ja: {
+    badge: 'デモサイト・ラウンジ＆ゲーム',
+    title: "Haze'y Days Offenbach – デモサイト",
+    description: "オッフェンバッハの21+ソーシャルラウンジ Haze'y Days 向けサイト。PS5、マッサージチェア、4画面スポーツウォール、ドリンク、Purizeグッズ、DocNow24連携を紹介。",
+  },
+}
+
 const dovareCopy: DemoEntryCopy = {
   de: {
     badge: 'Partner · Im Aufbau',
@@ -686,6 +935,36 @@ export const demoPartnerProjects: DemoPartnerProject[] = [
     tags: ['Demo-Site', 'Gastronomie', 'OpenTable', 'Webdesign'],
     image: '/projects/casa-manolo.jpg',
     alt: 'Casa Manolo Segundo in Kassel – Spanisches Spezialitäten-Restaurant Demo-Website',
+  },
+  {
+    id: 'anyas-glambar',
+    title: mapLocalized(anyasGlambarCopy, 'title'),
+    description: mapLocalized(anyasGlambarCopy, 'description'),
+    badge: mapLocalized(anyasGlambarCopy, 'badge'),
+    url: 'https://anyas-glambar.185-117-3-118.sslip.io/',
+    tags: ['Demo-Site', 'Beauty & Academy', 'Mannheim', 'Webdesign'],
+    image: '/projects/anyas-glambar.jpg',
+    alt: 'Anyas Glambar Mannheim – Beauty Studio & Wimpern Academy Demo-Website',
+  },
+  {
+    id: 'four-twenty-offenbach',
+    title: mapLocalized(fourTwentyOffenbachCopy, 'title'),
+    description: mapLocalized(fourTwentyOffenbachCopy, 'description'),
+    badge: mapLocalized(fourTwentyOffenbachCopy, 'badge'),
+    url: 'https://420-offenbach.185-117-3-118.sslip.io/',
+    tags: ['Demo-Site', 'Lounge', 'Offenbach', 'Webdesign'],
+    image: '/projects/four-twenty-offenbach.jpg',
+    alt: 'Four Twenty 420 Premium Lounge in Offenbach am Main – Demo-Website',
+  },
+  {
+    id: 'hazy-days-offenbach',
+    title: mapLocalized(hazyDaysOffenbachCopy, 'title'),
+    description: mapLocalized(hazyDaysOffenbachCopy, 'description'),
+    badge: mapLocalized(hazyDaysOffenbachCopy, 'badge'),
+    url: 'https://hazy-days.185-117-3-118.sslip.io/',
+    tags: ['Demo-Site', 'Lounge & Gaming', 'Offenbach', 'Webdesign'],
+    image: '/projects/hazy-days-offenbach.jpg',
+    alt: "Haze'y Days Offenbach – Lounge, PS5 Gaming & DocNow24 Demo-Website",
   },
   {
     id: 'tylers-designerz',
