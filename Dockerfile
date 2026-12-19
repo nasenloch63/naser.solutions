@@ -4,8 +4,7 @@ COPY package.json package-lock.json .npmrc* ./
 RUN npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PAYLOAD_SECRET=build-time-placeholder-only
-RUN npm run build
+RUN LOCAL_CMS_PREVIEW=1 npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
