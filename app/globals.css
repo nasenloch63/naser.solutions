@@ -694,3 +694,17 @@ section[id] {
 .animate-scroll-infinite:hover {
   animation-play-state: paused;
 }
+
+.genz-marquee {
+  animation: scroll-infinite 28s linear infinite;
+}
+
+.genz-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genz-marquee {
+    animation: none;
+  }
+}

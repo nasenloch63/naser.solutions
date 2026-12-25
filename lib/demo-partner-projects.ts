@@ -528,6 +528,89 @@ const hazyDaysOffenbachCopy: DemoEntryCopy = {
   },
 }
 
+const genZAgencyCopy: DemoEntryCopy = {
+  de: {
+    badge: 'Demo-Site · Creative & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Demo-Site',
+    description: 'Demo-Unterseite unserer gemeinsamen Creative-Unit mit Zein: High Quality Cinematic Reels, Videografie (Sony Alpha 7 III, DJI Osmo Pocket 3, DJI Drohne & 4× DJI Mikros), UGC, Fotografie & Marketing – mit interaktiver 3D-Kamera-Hero-Szene im Neon-Dark-Theme.',
+  },
+  en: {
+    badge: 'Demo Site · Creative & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Demo site',
+    description: 'Demo subpage for our joint creative unit with Zein: High Quality Cinematic Reels, videography (Sony Alpha 7 III, DJI Osmo Pocket 3, DJI drone & 4× DJI mics), UGC, photography and marketing with an interactive 3D cinema camera hero.',
+  },
+  fr: {
+    badge: 'Site démo · Création & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Site démo',
+    description: 'Sous-page démo de notre studio créatif avec Zein : Reels cinématiques haute qualité, vidéographie (Sony Alpha 7 III, DJI Osmo Pocket 3, drone DJI & 4 micros DJI), UGC, photographie et marketing avec scène 3D interactive.',
+  },
+  ar: {
+    badge: 'موقع تجريبي · إبداع وريلز',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – موقع تجريبي',
+    description: 'صفحة تجريبية لاستوديو Gen Z Agency بالشراكة مع Zein: ريلز سينمائية عالية الجودة، تصوير فيديو (Sony Alpha 7 III وDJI Osmo Pocket 3 ودرون DJI و4 ميكروفونات DJI)، محتوى UGC وتصوير وتسويق بمشهد كاميرا ثلاثي الأبعاد.',
+  },
+  th: {
+    badge: 'เว็บไซต์เดโม · ครีเอทีฟและรีลส์',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – เว็บไซต์เดโม',
+    description: 'หน้าเดโมของ Gen Z Agency ร่วมกับ Zein: ผลิต Cinematic Reels คุณภาพสูง วิดีโอ (Sony Alpha 7 III, DJI Osmo Pocket 3, โดรน DJI และไมค์ DJI 4 ตัว) UGC ภาพถ่าย และการตลาด พร้อมฉากกล้อง 3D แบบโต้ตอบ',
+  },
+  hi: {
+    badge: 'डेमो साइट · क्रिएटिव और रील्स',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – डेमो साइट',
+    description: 'Zein के साथ हमारी क्रिएटिव यूनिट Gen Z Agency का डेमो पेज: हाई क्वालिटी सिनेमैटिक रील्स, वीडियोग्राफी (Sony Alpha 7 III, DJI Osmo Pocket 3, DJI ड्रोन व 4× DJI माइक), UGC, फोटोग्राफी और मार्केटिंग।',
+  },
+  tr: {
+    badge: 'Demo Site · Kreatif & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Demo site',
+    description: 'Zein ile ortak kreatif birimimiz Gen Z Agency demo sayfası: Yüksek kaliteli sinematik Reels, videografi (Sony Alpha 7 III, DJI Osmo Pocket 3, DJI drone ve 4× DJI mikrofon), UGC, fotoğraf ve pazarlama.',
+  },
+  sq: {
+    badge: 'Faqe demo · Kreativitet & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Faqe demo',
+    description: 'Nënfaqe demo e njësisë sonë kreative me Zein: Cinematic Reels cilësore, videografi (Sony Alpha 7 III, DJI Osmo Pocket 3, dron DJI & 4 mikrofona DJI), UGC, fotografi dhe marketing me skenë 3D interaktive.',
+  },
+  ru: {
+    badge: 'Демо-сайт · Креатив и Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Демо-сайт',
+    description: 'Демо-страница нашей совместной креативной студии с Zein: кинематографичные Reels, видеография (Sony Alpha 7 III, DJI Osmo Pocket 3, дрон DJI и 4 микрофона DJI), UGC, фото и маркетинг с 3D-сценой камеры.',
+  },
+  es: {
+    badge: 'Sitio demo · Creatividad y Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Sitio demo',
+    description: 'Subpágina demo de nuestra unidad creativa junto a Zein: Cinematic Reels de alta calidad, videografía (Sony Alpha 7 III, DJI Osmo Pocket 3, dron DJI y 4 micros DJI), UGC, fotografía y marketing con escena 3D interactiva.',
+  },
+  it: {
+    badge: 'Sito demo · Creative & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Sito demo',
+    description: 'Sottopagina demo della nostra creative unit con Zein: Cinematic Reels di alta qualità, videografia (Sony Alpha 7 III, DJI Osmo Pocket 3, drone DJI e 4 microfoni DJI), UGC, fotografia e marketing con scena 3D.',
+  },
+  uk: {
+    badge: 'Демо-сайт · Креатив і Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Демо-сайт',
+    description: 'Демо-сторінка нашої спільної креативної студії з Zein: кінематографічні Reels, відеографія (Sony Alpha 7 III, DJI Osmo Pocket 3, дрон DJI та 4 мікрофони DJI), UGC, фотографія й маркетинг із 3D-сценою камери.',
+  },
+  el: {
+    badge: 'Demo Site · Creative & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Demo site',
+    description: 'Demo υποσελίδα του δημιουργικού μας στούντιο με τον Zein: High Quality Cinematic Reels, βιντεογραφία (Sony Alpha 7 III, DJI Osmo Pocket 3, DJI drone & 4× DJI μικρόφωνα), UGC, φωτογραφία και μάρκετινγκ με 3D σκηνή.',
+  },
+  pt: {
+    badge: 'Site demo · Criativo & Reels',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – Site demo',
+    description: 'Subpágina demo da nossa unidade criativa com Zein: Cinematic Reels de alta qualidade, videografia (Sony Alpha 7 III, DJI Osmo Pocket 3, drone DJI e 4× microfones DJI), UGC, fotografia e marketing com cena 3D.',
+  },
+  zh: {
+    badge: '演示站点 · 创意与短视频',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – 演示网站',
+    description: '与 Zein 共同打造的创意子品牌演示页：电影级 Reels、视频拍摄（Sony Alpha 7 III、DJI Osmo Pocket 3、大疆无人机与4套大疆麦克风）、UGC、摄影与营销，配备交互式 3D 霓虹摄影棚主视觉。',
+  },
+  ja: {
+    badge: 'デモサイト・クリエイティブ',
+    title: 'Gen Z Agency (Naser Solutions × Zein) – デモサイト',
+    description: 'Zeinと共同運営するクリエイティブユニットのデモページ。高品質シネマティックReels、映像制作（Sony Alpha 7 III、DJI Osmo Pocket 3、DJIドローン、DJIマイク4台）、UGC、写真、マーケティングを紹介。',
+  },
+}
+
 const dovareCopy: DemoEntryCopy = {
   de: {
     badge: 'Partner · Im Aufbau',
@@ -905,6 +988,16 @@ const fromWebsiteText = (key: string): LocalizedText =>
   Object.fromEntries(supportedLanguages.map(language => [language, websiteText(language, key)]))
 
 export const demoPartnerProjects: DemoPartnerProject[] = [
+  {
+    id: 'gen-z-agency',
+    title: mapLocalized(genZAgencyCopy, 'title'),
+    description: mapLocalized(genZAgencyCopy, 'description'),
+    badge: mapLocalized(genZAgencyCopy, 'badge'),
+    url: 'https://www.naser-solutions.de/gen-z-agency',
+    tags: ['Demo-Site', 'Cinematic Reels', 'UGC & Video', 'Neon 3D'],
+    image: '/projects/gen-z-agency.jpg',
+    alt: 'Gen Z Agency by Naser Solutions × Zein – Demo-Unterseite für Videografie, UGC, Fotografie & Cinematic Reels',
+  },
   {
     id: 'kvp-helsa',
     title: mapLocalized(kvpHelsaCopy, 'title'),

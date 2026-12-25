@@ -59,6 +59,7 @@ test('demo sites and partner grid retains all entries, assets, and translations'
   assert.deepEqual(
     demoPartnerProjects.map(project => project.url),
     [
+      'https://www.naser-solutions.de/gen-z-agency',
       'https://kvp-helsa.dovare.de/',
       'https://verdi.naser-solutions.de/',
       'https://casa-manolo.naser-solutions.de/',
