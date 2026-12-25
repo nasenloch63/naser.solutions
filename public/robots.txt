@@ -6,4 +6,19 @@ Disallow: /portal/
 Disallow: /preview/
 Disallow: /thumbnail/
 
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /portal/
+Disallow: /preview/
+Disallow: /thumbnail/
+
 Sitemap: https://www.naser-solutions.de/sitemap.xml

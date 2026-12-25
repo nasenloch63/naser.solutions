@@ -1,0 +1,41 @@
+# Naser Solutions — Webagentur, Webentwicklung & Digital Marketing in Kassel
+
+> Naser Solutions (Gründer: Yasin Adam Aissani) ist eine Webagentur aus Kassel für Webdesign, Webentwicklung, SEO, Social Media Marketing, Content-Produktion und individuelle webbasierte Anwendungsentwicklung.
+
+## Überblick
+- **Name:** Naser Solutions
+- **Gründer & Ansprechpartner:** Yasin Adam Aissani (in Umschulung zum Fachinformatiker für Anwendungsentwicklung)
+- **Standort:** Kassel, Hessen, Deutschland (überregional digital tätig)
+- **Website:** https://www.naser-solutions.de
+- **E-Mail:** info@naser-solutions.de
+- **Telefon:** +49 15560 729886
+- **Instagram:** https://instagram.com/naser.solutions
+- **Facebook:** https://www.facebook.com/profile.php?id=61588221712388
+- **Preisrahmen (Orientierung für kleinere Projekte):** ca. 100–500 Euro je nach Umfang (konkreter Leistungsumfang & Preis nach Absprache)
+
+## Kernleistungen
+- **Webagentur Kassel (Webdesign & Entwicklung):** Responsive Websites, Relaunches, pflegbare CMS-Lösungen, Formulare, Buchungssysteme und Schnittstellen. — https://www.naser-solutions.de/webagentur-kassel
+- **Digital Marketing Kassel (SEO & Social Media):** Suchmaschinenoptimierung (SEO), lokales SEO für Kassel, Social-Media-Betreuung, Fotografie, Blogpflege und Cinematic Reels. — https://www.naser-solutions.de/digital-marketing-kassel
+- **Anwendungsentwicklung Kassel:** Web-Apps, eigenes CMS & Kunden-Dashboard, APIs und Automatisierungen. — https://www.naser-solutions.de/anwendungsentwicklung-kassel
+
+## Ausgewählte Projekte & Referenzen
+- **Haze & Chill Café (Kassel):** Website, Reels & visuelle Inhalte — https://www.haze-chill.com/
+- **Joe’s Garage (Kassel):** Website — https://www.joes-garage.net/
+- **Studio Glace14 (Paris 14e):** Website & Portfolio — https://www.glace14.com/
+- **Kassel United (Kassel):** Community-Website — https://www.kassel-united.de/
+- **cdemy:** Social-Media-Betreuung, Fotografie & Blogpflege
+- **CMS & Kunden-Dashboard:** Eigenes Projekt für selbstständige Website-Pflege — https://www.naser-solutions.de/CMS
+
+## Wichtige Seiten
+- [Startseite](https://www.naser-solutions.de/)
+- [Webagentur Kassel](https://www.naser-solutions.de/webagentur-kassel)
+- [Digital Marketing Kassel](https://www.naser-solutions.de/digital-marketing-kassel)
+- [Anwendungsentwicklung Kassel](https://www.naser-solutions.de/anwendungsentwicklung-kassel)
+- [Leistungen](https://www.naser-solutions.de/leistungen)
+- [Projekte & Referenzen](https://www.naser-solutions.de/projekte)
+- [Über mich (Yasin Adam Aissani)](https://www.naser-solutions.de/ueber-uns)
+- [Kontakt](https://www.naser-solutions.de/kontakt)
+- [CMS & Kunden-Dashboard](https://www.naser-solutions.de/CMS)
+- [Impressum](https://www.naser-solutions.de/impressum)
+- [Datenschutz](https://www.naser-solutions.de/datenschutz)
+- [AGB](https://www.naser-solutions.de/agb)
