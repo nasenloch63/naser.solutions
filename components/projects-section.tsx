@@ -358,7 +358,7 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
                   className="project-card group relative rounded-3xl border border-border bg-background overflow-hidden"
                 >
                   <a
-                    href={item.url}
+                    href={item.id === "gen-z-agency" ? "/gen-z-agency" : item.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2"

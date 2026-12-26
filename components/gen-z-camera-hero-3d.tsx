@@ -420,7 +420,7 @@ function buildStylizedAvatar(THREE: typeof ThreeTypes, talent: StudioTalent) {
 export function GenZCameraHero3D() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(1)
-  const [autoCut, setAutoCut] = useState(true)
+  const [autoCut, setAutoCut] = useState(false)
   const [timecode, setTimecode] = useState("00:00:00:00")
   const [webglReady, setWebglReady] = useState(true)
 
@@ -571,6 +571,7 @@ export function GenZCameraHero3D() {
       scene.add(particles)
 
       // Smooth pointer parallax
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
       const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 }
       const onPointerMove = (e: PointerEvent) => {
         const rect = container.getBoundingClientRect()
@@ -604,13 +605,13 @@ export function GenZCameraHero3D() {
         if (disposed) return
         rafId = window.requestAnimationFrame(animate)
 
-        const t = clock.getElapsedTime()
+        const t = reduced.matches ? 0 : clock.getElapsedTime()
         const idx = activeIndexRef.current
         const activeAv = avatars[idx] || avatars[0]
 
         // Smooth pointer parallax around the 3/4 side-director vantage
-        pointer.x += (pointer.targetX - pointer.x) * 0.05
-        pointer.y += (pointer.targetY - pointer.y) * 0.05
+        pointer.x = reduced.matches ? 0 : pointer.x + (pointer.targetX - pointer.x) * 0.05
+        pointer.y = reduced.matches ? 0 : pointer.y + (pointer.targetY - pointer.y) * 0.05
         viewCam.position.x = -4.25 + pointer.x * 1.4 + Math.sin(t * 0.35) * 0.35
         viewCam.position.y = 3.15 - pointer.y * 0.55 + Math.cos(t * 0.45) * 0.14
         viewCam.position.z = 7.75 + Math.sin(t * 0.28) * 0.25
@@ -618,7 +619,7 @@ export function GenZCameraHero3D() {
 
         // Smoothly pan the 3D Cinema Camera toward the active avatar
         const desired = new THREE.Vector3(activeAv.basePos.x, 1.26, activeAv.basePos.z)
-        smoothLookTarget.lerp(desired, 0.065)
+        smoothLookTarget.lerp(desired, reduced.matches ? 1 : 0.065)
 
         cinema.camRoot.position.y = camBasePos.y + Math.sin(t * 1.4) * 0.075
         cinema.camRoot.position.x = camBasePos.x + Math.sin(t * 0.6) * 0.12
@@ -677,6 +678,14 @@ export function GenZCameraHero3D() {
         resizeObserver.disconnect()
         container.removeEventListener("pointermove", onPointerMove)
         container.removeEventListener("pointerleave", onPointerLeave)
+        scene.traverse(node => {
+          if (node instanceof THREE.Mesh || node instanceof THREE.Points || node instanceof THREE.Line) {
+            node.geometry.dispose()
+            const materials = Array.isArray(node.material) ? node.material : [node.material]
+            for (const material of materials) material.dispose()
+          }
+        })
+        renderer.domElement.remove()
         renderer.dispose()
       }
     }
