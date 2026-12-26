@@ -10,6 +10,7 @@ export function scrollToDestination(hash: string, behavior: ScrollBehavior) {
   if (hash) {
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))) } catch { /* Invalid anchors fall back to the top. */ }
   }
+  if (hash === "#anfrage") document.getElementById("contact-name")?.focus({ preventScroll: true })
   if (target) target.scrollIntoView({ behavior, block: "start" })
   else window.scrollTo({ top: 0, left: 0, behavior })
 }

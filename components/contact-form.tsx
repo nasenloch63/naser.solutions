@@ -71,69 +71,74 @@ export function ContactForm() {
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="contact-phone">{t("contact.form.phone")}</Label>
-          <Input id="contact-phone" name="phone" type="tel" className="h-11 text-base md:text-base" autoComplete="tel" enterKeyHint="next" maxLength={60} placeholder={t("contact.form.phonePlaceholder")} />
+          <Label htmlFor="contact-message">{t("contact.form.message")}</Label>
+          <Textarea id="contact-message" name="message" required maxLength={5000} rows={3} className="min-h-20 resize-y text-base md:text-base" placeholder={language === "de" ? "Was möchtest du mit deinem Projekt erreichen?" : t("contact.form.messagePlaceholder")} />
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <Label asChild>
-              <span>{contactServicesHeading(language)}</span>
-            </Label>
-            {selectedServices.length > 0 && (
-              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-foreground px-2 py-0.5 text-[11px] font-semibold tabular-nums text-background">
-                {selectedServices.length}
-              </span>
-            )}
+        <details>
+          <summary>{language === "de" ? <>Telefon &amp; Leistungen ergänzen <span>(optional)</span></> : contactServicesHeading(language)}
+            {selectedServices.length > 0 && <strong>({selectedServices.length})</strong>}
+          </summary>
+          <div className="space-y-2">
+            <Label htmlFor="contact-phone">{t("contact.form.phone")}</Label>
+            <Input id="contact-phone" name="phone" type="tel" className="h-11 text-base md:text-base" autoComplete="tel" enterKeyHint="next" maxLength={60} placeholder={t("contact.form.phonePlaceholder")} />
           </div>
-          <div role="group" aria-label={contactServicesHeading(language)} className="flex flex-wrap gap-1.5 sm:gap-2">
-            {contactServiceOptions.map(option => {
-              const checked = selectedServices.includes(option.id)
-              return (
-                <label
-                  key={option.id}
-                  className={`inline-flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-full border px-3 py-1.5 text-xs sm:text-sm transition-[border-color,background-color,color,transform] duration-200 active:scale-[0.96] focus-within:outline-2 focus-within:outline-offset-2 ${
-                    checked
-                      ? "border-foreground bg-foreground/12 text-foreground font-medium"
-                      : "border-border/80 bg-background/55 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    name="services"
-                    value={option.id}
-                    checked={checked}
-                    onChange={() => toggleService(option.id)}
-                    className="sr-only"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-4 shrink-0 items-center justify-center rounded-full border transition-[border-color,background-color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <Label asChild>
+                <span>{contactServicesHeading(language)}</span>
+              </Label>
+              {selectedServices.length > 0 && (
+                <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-foreground px-2 py-0.5 text-[11px] font-semibold tabular-nums text-background">
+                  {selectedServices.length}
+                </span>
+              )}
+            </div>
+            <div role="group" aria-label={contactServicesHeading(language)} className="flex flex-wrap gap-1.5 sm:gap-2">
+              {contactServiceOptions.map(option => {
+                const checked = selectedServices.includes(option.id)
+                return (
+                  <label
+                    key={option.id}
+                    className={`inline-flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-full border px-3 py-1.5 text-xs sm:text-sm transition-[border-color,background-color,color,transform] duration-200 active:scale-[0.96] focus-within:outline-2 focus-within:outline-offset-2 ${
                       checked
-                        ? "scale-100 border-foreground bg-foreground text-background"
-                        : "scale-95 border-muted-foreground/50 bg-transparent"
+                        ? "border-foreground bg-foreground/12 text-foreground font-medium"
+                        : "border-border/80 bg-background/55 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
                     }`}
                   >
-                    <Check
-                      className={`size-2.5 stroke-[3] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                        checked ? "scale-100 opacity-100" : "scale-50 opacity-0"
-                      }`}
+                    <input
+                      type="checkbox"
+                      name="services"
+                      value={option.id}
+                      checked={checked}
+                      onChange={() => toggleService(option.id)}
+                      className="sr-only"
                     />
-                  </span>
-                  <span>{contactServiceLabel(language, option.id)}</span>
-                </label>
-              )
-            })}
+                    <span
+                      aria-hidden="true"
+                      className={`flex size-4 shrink-0 items-center justify-center rounded-full border transition-[border-color,background-color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                        checked
+                          ? "scale-100 border-foreground bg-foreground text-background"
+                          : "scale-95 border-muted-foreground/50 bg-transparent"
+                      }`}
+                    >
+                      <Check
+                        className={`size-2.5 stroke-[3] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                          checked ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                        }`}
+                      />
+                    </span>
+                    <span>{contactServiceLabel(language, option.id)}</span>
+                  </label>
+                )
+              })}
+            </div>
           </div>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="contact-message">{t("contact.form.message")}</Label>
-          <Textarea id="contact-message" name="message" required maxLength={5000} rows={3} className="min-h-20 resize-y text-base md:text-base" placeholder={t("contact.form.messagePlaceholder")} />
-        </div>
+        </details>
         <div hidden aria-hidden="true">
           <label htmlFor="contact-website">Website</label>
           <input id="contact-website" name="website" autoComplete="off" tabIndex={-1} />
         </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">{t("contact.form.privacy")} <Link href="/datenschutz" className="underline underline-offset-2">{t("footer.privacy")}</Link></p>
+        <p className="text-xs text-muted-foreground leading-relaxed">{language === "de" ? "Deine Daten nutze ich für die Antwort." : t("contact.form.privacy")} <Link href="/datenschutz" className="underline underline-offset-2">{t("footer.privacy")}</Link></p>
         <button
           type="submit"
           disabled={status === "loading"}
@@ -142,9 +147,9 @@ export function ContactForm() {
           {status === "loading" ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (
-            <ArrowRight className="size-4 rtl-flip transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowRight className="order-last size-4 rtl-flip transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
           )}
-          {t(status === "loading" ? "contact.form.sending" : "contact.form.submit")}
+          {status === "loading" ? t("contact.form.sending") : language === "de" ? "Anfrage senden" : t("contact.form.submit")}
         </button>
       </fieldset>
       <div aria-live="polite" aria-atomic="true">

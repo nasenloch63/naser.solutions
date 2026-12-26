@@ -1,5 +1,7 @@
 "use client"
 
+import { Server } from "lucide-react"
+
 import { useState } from "react"
 import Link from "@/components/site-link"
 import { ArrowUpRight } from "lucide-react"
@@ -70,13 +72,11 @@ const tools: ToolItem[] = [
     ),
   },
   {
-    name: "Vercel",
+    name: "Dokploy",
     description: "Deployment",
     hoverColorClass: "group-hover:text-foreground",
     logo: (
-      <svg viewBox="0 0 24 24" className="size-9" fill="currentColor">
-        <path d="M24 22.525H0l12-21.05 12 21.05z" />
-      </svg>
+      <Server className="size-9" />
     ),
   },
   {
@@ -183,11 +183,11 @@ export function StatsSection() {
           </p>
         </div>
 
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 sm:gap-4">
-          {tools.map(tool => (
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 sm:gap-4">
+          {tools.filter(tool => ["OpenAI", "Figma", "GitHub", "Dokploy"].includes(tool.name)).map(tool => (
             <li
               key={tool.name}
-              className="group flex min-h-40 min-w-0 flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-background p-4 text-center transition-[border-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-foreground/35 sm:min-h-44 sm:p-6"
+              className="group flex min-h-32 min-w-0 flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-background p-4 text-center transition-[border-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-foreground/35 sm:min-h-32 sm:p-6"
             >
               <div
                 aria-hidden="true"

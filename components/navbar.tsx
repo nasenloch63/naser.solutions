@@ -14,7 +14,7 @@ export function Navbar() {
   const navRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { theme, toggleTheme } = useTheme()
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   useEffect(() => {
     if (!isOpen) return
@@ -82,19 +82,6 @@ export function Navbar() {
             <Link href="/ueber-uns" className="text-muted-foreground hover:text-foreground transition-colors">
               {t("nav.about")}
             </Link>
-            <Link href="/links" className="text-muted-foreground hover:text-foreground transition-colors">
-              Links
-            </Link>
-            <a
-              href="https://instagram.com/naser.solutions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Instagram @naser.solutions"
-            >
-              <Instagram className="h-5 w-5" />
-              <span className="text-sm">@naser.solutions</span>
-            </a>
             <LanguageSwitcher />
             <button
               type="button"
@@ -120,7 +107,7 @@ export function Navbar() {
               onClick={handleSectionNavigation}
               className="glossy-pill inline-flex min-h-10 items-center justify-center px-5 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              {t("nav.contact")}
+              {language === "de" ? "Projekt anfragen" : t("nav.contact")}
             </Link>
           </div>
 
@@ -183,7 +170,7 @@ export function Navbar() {
                   </a>
                   <div className="mobile-nav-item mt-3 border-t border-border/60 pt-4" style={{ "--menu-order": 5 } as CSSProperties}>
                     <Button asChild className="h-auto min-h-12 w-full rounded-2xl px-5 py-3 whitespace-normal active:scale-[0.98] transition-transform motion-reduce:transition-none">
-                      <Link href="/#anfrage" onClick={handleSectionNavigation}>{t("nav.contact")}<ArrowUpRight className="ms-2 size-4 rtl-flip" aria-hidden="true" /></Link>
+                      <Link href="/#anfrage" onClick={handleSectionNavigation}>{language === "de" ? "Projekt anfragen" : t("nav.contact")}<ArrowUpRight className="ms-2 size-4 rtl-flip" aria-hidden="true" /></Link>
                     </Button>
                   </div>
                 </div>

@@ -9,7 +9,6 @@ import { demoPartnerProjects, demoPartnerSectionCopy } from "@/lib/demo-partner-
 import { hazeChillProjectCopy } from "@/lib/haze-chill-project-copy"
 import { localizedText, selectPortfolio, type PortfolioProject, type PortfolioSection } from "@/lib/portfolio"
 import { projectImageCopy } from "@/lib/project-image-copy"
-import { DissolveCardStack, type StackCardItem } from "@/components/dissolve-card-stack"
 import { DissolveSegmented } from "@/components/dissolve-segmented"
 
 type ProjectCategory = "showcase" | "web" | "design" | "gastro" | "social" | "ecommerce" | "nonprofit"
@@ -175,51 +174,38 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
   ]
   const categories = categoryOptions.filter((category) => category.value === "all" || selectedProjects.some((project) => project.category === category.value))
 
-  const stackItems: StackCardItem[] = useMemo(() => {
-    return selectedProjects
-      .filter((p) => Boolean(p.image))
-      .slice(0, 5)
-      .map((project) => ({
-        id: String(project.id),
-        title: localizedText(project.title, language),
-        description: localizedText(project.description, language),
-        url: project.url,
-        image: project.image ?? undefined,
-        containImage: Boolean(project.containImage),
-        tags: project.tags.map((tag) => localizedText(tag, language)),
-        ctaLabel:
-          project.url === "/CMS"
-            ? cmsCopy.status
-            : t(isInstagramProject(project) ? "ui.instagram" : "ui.website"),
-      }))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedProjects, language, cmsCopy.status])
-
+  const [expanded, setExpanded] = useState(false)
+  const featured = [
+    { host: "haze-chill.com", title: "Haze & Chill", copy: "Speisekarte, Öffnungszeiten und Anfahrt für ein Kasseler Café. Auf Deutsch und Englisch." },
+    { host: "kassel-united.de", title: "Kassel United", copy: "Treffpunkt, Termine und Bilder der Kasseler Laufcommunity an einem Ort." },
+  ].flatMap(item => {
+    const project = selectedProjects.find(p => p.image && p.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0] === item.host)
+    return project ? [{ ...item, project }] : []
+  })
+  const showAll = expanded || featured.length < 2
   return (
     <section id="projekte" aria-labelledby="projects-title" className="relative border-t border-border bg-secondary/30 py-14 sm:py-16 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Asymmetric Showcase Header + Interactive Dissolve CardStack */}
-        <div className="mb-12 grid items-center gap-10 lg:mb-16 lg:grid-cols-[1fr_1.08fr] lg:gap-14">
-          <div className="min-w-0">
-            <h2 id="projects-title" className="font-display text-4xl font-semibold leading-[1.04] tracking-tight text-foreground mb-5 text-balance sm:text-5xl lg:text-6xl">
-              {section ? localizedText(section.heading, language) : t("projects.title")}
-            </h2>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed text-pretty max-w-xl">
-              {section ? localizedText(section.description, language) : t("projects.description")}
-            </p>
-            <div aria-live="polite" aria-atomic="true" className="mt-6 inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/70 px-3.5 py-1.5 text-xs font-medium tabular-nums text-muted-foreground backdrop-blur-md">
-              <span className="font-semibold text-foreground">{filteredProjects.length}</span>
-              <span>{t(filteredProjects.length === 1 ? "ui.project" : "ui.projects")}</span>
-            </div>
-          </div>
-
-          {stackItems.length > 1 && (
-            <div className="min-w-0">
-              <DissolveCardStack items={stackItems} />
-            </div>
-          )}
+      <div className="featured">
+        <div className="topLine">
+          <h2 id="projects-title" className="font-display">{language === "de" ? "Ausgewählte Projekte" : t("nav.projects")}</h2>
+          {featured.length === 2 && <button type="button" aria-expanded={showAll} aria-controls="portfolio-grid" onClick={() => setExpanded(!showAll)}>
+            {language === "de" ? (showAll ? "Auswahl anzeigen" : "Alle Projekte ansehen") : t("ui.all")} <span>{showAll ? "−" : "↗"}</span>
+          </button>}
         </div>
-
+        {!showAll && <div className="pair">
+          {featured.map(({project, title, copy}) => (
+            <a key={project.id} href={project.url} target="_blank" rel="noopener noreferrer">
+              <article>
+                <div><img loading="lazy" src={project.image!} alt="" /></div>
+                <h3 className="font-display">{title} <span>↗</span></h3>
+                <p>{language === "de" ? copy : projectDescription(project)}</p>
+              </article>
+            </a>
+          ))}
+        </div>}
+      </div>
+      <div id="portfolio-grid" hidden={!showAll} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <p aria-live="polite" className="mb-4">{filteredProjects.length} {t(filteredProjects.length === 1 ? "ui.project" : "ui.projects")}</p>
         {/* Dissolve Sliding Segmented Filter & View Controls */}
         <div className="mb-8 flex flex-col justify-between gap-4 border-y border-border py-4 sm:flex-row sm:items-center">
           {section?.showFilters !== false && categories.length > 1 ? (
