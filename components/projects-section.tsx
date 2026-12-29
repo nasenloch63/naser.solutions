@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useState, useMemo, useCallback } from "react"
+import { useEffect, useState, useMemo, useCallback } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { ExternalLink, ArrowUpRight, Grid3x3, List, Filter, Globe, Instagram, QrCode } from "lucide-react"
 import { cmsProjectCopy } from "@/lib/cms-project-copy"
@@ -174,7 +174,7 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
   ]
   const categories = categoryOptions.filter((category) => category.value === "all" || selectedProjects.some((project) => project.category === category.value))
 
-  const [expanded, setExpanded] = useState(false)
+  const [tab, setTab] = useState("featured")
   const featured = [
     { host: "haze-chill.com", title: "Haze & Chill", copy: "Speisekarte, Öffnungszeiten und Anfahrt für ein Kasseler Café. Auf Deutsch und Englisch." },
     { host: "kassel-united.de", title: "Kassel United", copy: "Treffpunkt, Termine und Bilder der Kasseler Laufcommunity an einem Ort." },
@@ -182,17 +182,55 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
     const project = selectedProjects.find(p => p.image && p.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0] === item.host)
     return project ? [{ ...item, project }] : []
   })
-  const showAll = expanded || featured.length < 2
+  const first = featured.length === 2 ? "featured" : "portfolio-grid"
+  const active = tab === "featured" ? first : tab
+  const tabs = [
+    ...(featured.length === 2 ? [{ id: "featured", label: language === "de" ? "Auswahl" : "Highlights" }] : []),
+    { id: "demo-sites", label: "Demo-Sites" },
+    { id: "portfolio-grid", label: language === "de" ? "Alle Projekte" : t("ui.all") },
+  ]
+
+  useEffect(() => {
+    function openSection() {
+      const hash = window.location.hash
+      if (hash === "#demo-sites" || hash === "#portfolio-grid") {
+        setTab(hash.slice(1))
+        requestAnimationFrame(() => document.getElementById("projekte")?.scrollIntoView())
+      } else if (hash === "#projekte") setTab("featured")
+    }
+    openSection()
+    window.addEventListener("hashchange", openSection)
+    return () => window.removeEventListener("hashchange", openSection)
+  }, [])
+
+  function selectTab(id: string) {
+    setTab(id)
+    window.history.replaceState(window.history.state, "", id === "featured" ? "#projekte" : "#" + id)
+  }
+
   return (
     <section id="projekte" aria-labelledby="projects-title" className="relative border-t border-border bg-secondary/30 py-14 sm:py-16 lg:py-24">
       <div className="featured">
         <div className="topLine">
-          <h2 id="projects-title" className="font-display">{language === "de" ? "Ausgewählte Projekte" : t("nav.projects")}</h2>
-          {featured.length === 2 && <button type="button" aria-expanded={showAll} aria-controls="portfolio-grid" onClick={() => setExpanded(!showAll)}>
-            {language === "de" ? (showAll ? "Auswahl anzeigen" : "Alle Projekte ansehen") : t("ui.all")} <span>{showAll ? "−" : "↗"}</span>
-          </button>}
+          <h2 id="projects-title" className="font-display">{t("nav.projects")}</h2>
+          <div role="tablist" aria-labelledby="projects-title" className="project-tabs">
+            {tabs.map(({ id, label }, index) => (
+              <button key={id} type="button" role="tab" id={"tab-" + id} aria-controls={id}
+                aria-selected={active === id} tabIndex={active === id ? 0 : -1}
+                onClick={() => selectTab(id)}
+                onKeyDown={event => {
+                  const step = language === "ar" ? -1 : 1
+                  const offsets: Record<string, number> = { ArrowRight: step, ArrowLeft: -step, Home: -index, End: tabs.length - 1 - index }
+                  if (!(event.key in offsets)) return
+                  event.preventDefault()
+                  const next = tabs[(index + offsets[event.key] + tabs.length) % tabs.length].id
+                  selectTab(next)
+                  document.getElementById("tab-" + next)?.focus()
+                }}>{label}</button>
+            ))}
+          </div>
         </div>
-        {!showAll && <div className="pair">
+        {featured.length === 2 && <div id="featured" role="tabpanel" aria-labelledby="tab-featured" hidden={active !== "featured"} className="pair">
           {featured.map(({project, title, copy}) => (
             <a key={project.id} href={project.url} target="_blank" rel="noopener noreferrer">
               <article>
@@ -204,7 +242,7 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
           ))}
         </div>}
       </div>
-      <div id="portfolio-grid" hidden={!showAll} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div id="portfolio-grid" role="tabpanel" aria-labelledby="tab-portfolio-grid" hidden={active !== "portfolio-grid"} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <p aria-live="polite" className="mb-4">{filteredProjects.length} {t(filteredProjects.length === 1 ? "ui.project" : "ui.projects")}</p>
         {/* Dissolve Sliding Segmented Filter & View Controls */}
         <div className="mb-8 flex flex-col justify-between gap-4 border-y border-border py-4 sm:flex-row sm:items-center">
@@ -336,8 +374,11 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
           </div>
         )}
 
-        {/* Active Demo Sites & Partner Agencies */}
-        <div id="demo-sites" className="mt-14 border-t border-border pt-12 sm:mt-16 sm:pt-14 scroll-mt-24">
+        <div className="mt-12 border-t border-border pt-6 text-center">
+          <p className="text-muted-foreground mb-4">{t("projects.moreComingSoon")}</p>
+        </div>
+      </div>
+      <div id="demo-sites" role="tabpanel" aria-labelledby="tab-demo-sites" hidden={active !== "demo-sites"} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
           <div className="mb-8 sm:mb-10 max-w-3xl">
             <h3 className="font-display text-3xl font-semibold leading-[1.08] tracking-tight text-foreground mb-4 text-balance sm:text-4xl lg:text-5xl">
               {demoPartnerCopy.heading}
@@ -416,11 +457,6 @@ export function ProjectsSection({ projects, section }: { projects: PortfolioProj
               )
             })}
           </div>
-        </div>
-
-        <div className="mt-12 border-t border-border pt-6 text-center">
-          <p className="text-muted-foreground mb-4">{t("projects.moreComingSoon")}</p>
-        </div>
       </div>
     </section>
   )
