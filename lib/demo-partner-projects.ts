@@ -1125,7 +1125,7 @@ export const demoPartnerProjects: DemoPartnerProject[] = [
     description: mapLocalized(tylersDesignerzCopy, 'description'),
     badge: mapLocalized(tylersDesignerzCopy, 'badge'),
     url: 'https://www.tylers-designers.de/',
-    tags: ['Webshop', 'Streetwear', 'Fashion', 'Webdesign'],
+    tags: ['Demo-Site', 'Webshop', 'Streetwear', 'Fashion', 'Webdesign'],
     image: '/projects/tylers-designerz.jpg',
     alt: 'Tylers Designers – Streetwear Webshop (tylers-designers.de)',
   },

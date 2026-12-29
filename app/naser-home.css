@@ -115,3 +115,4 @@ html:not(:lang(de)) #start h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.03
 .project-tabs button:focus-visible{outline:2px solid var(--foreground);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.project-tabs button{transition:background-color .18s,color .18s}}
 @media(max-width:640px){.project-tabs{width:100%}.topLine .project-tabs button{flex:1 1 auto;padding-inline:4px;font-size:clamp(12px,3.5vw,14px)}}
+@media(max-width:480px){.topLine .project-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:26px}.topLine .project-tabs button{font-size:14px}}
