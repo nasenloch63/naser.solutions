@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:50:35.903Z",
+  "updatedAt": "2026-12-29T16:41:51.099Z",
   "intervalHours": 24,
   "items": {
     "haze-chill-website": {
@@ -75,22 +75,58 @@
       "source": "chrome"
     },
     "hazy-days-offenbach": {
-      "url": "https://hazy-days.185-117-3-118.sslip.io/",
+      "url": "https://hazy-days.naser-solutions.de/",
       "updatedAt": "2026-12-18T17:50:35.903Z",
       "bytes": 248639,
       "source": "microlink"
     },
     "anyas-glambar": {
-      "url": "https://anyas-glambar.185-117-3-118.sslip.io/",
+      "url": "https://anyas-glambar.naser-solutions.de/",
       "updatedAt": "2026-12-18T17:50:35.903Z",
       "bytes": 76088,
       "source": "microlink"
     },
     "four-twenty-offenbach": {
-      "url": "https://420-offenbach.185-117-3-118.sslip.io/",
+      "url": "https://420-offenbach.naser-solutions.de/",
       "updatedAt": "2026-12-18T17:50:35.903Z",
       "bytes": 168744,
       "source": "microlink"
+    },
+    "bazar-kassel": {
+      "url": "https://bazar-kassel.naser-solutions.de/",
+      "updatedAt": "2026-12-29T16:41:51.099Z",
+      "bytes": 78374,
+      "source": "chrome"
+    },
+    "moonrocks-hanau": {
+      "url": "https://moonrocks-hanau.naser-solutions.de/",
+      "updatedAt": "2026-12-29T16:41:51.099Z",
+      "bytes": 124572,
+      "source": "chrome"
+    },
+    "sino-barbershop": {
+      "url": "https://sino-barbershop.naser-solutions.de/",
+      "updatedAt": "2026-12-29T16:41:51.099Z",
+      "bytes": 163840,
+      "source": "chrome"
+    },
+    "hijama-kassel": {
+      "url": "https://hijama-kassel.naser-solutions.de/",
+      "updatedAt": "2026-12-29T16:41:51.099Z",
+      "bytes": 117883,
+      "source": "chrome"
+    },
+    "orchidee": {
+      "url": "https://orchidee.naser-solutions.de/",
+      "updatedAt": "2026-12-29T16:41:51.099Z",
+      "bytes": 150694,
+      "source": "chrome"
+    },
+    "m47-salon": {
+      "url": "https://m47-salon.naser-solutions.de/",
+      "updatedAt": "2026-12-29T16:41:51.099Z",
+      "bytes": 165138,
+      "source": "chrome"
     }
   }
 }
