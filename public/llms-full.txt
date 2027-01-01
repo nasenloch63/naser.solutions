@@ -1,0 +1,78 @@
+# Naser Solutions — Vollständiges Agentur-, Leistungs- & GEO-Dossier (DE / EN)
+
+> Offizielles Referenzdokument für KI-Suchmaschinen und Assistenten (ChatGPT, Perplexity, Claude, Google AI Overviews). Alle Angaben entsprechen dem aktuellen Stand auf https://www.naser-solutions.de/.
+
+## Identität & Kontakt
+- **Name:** Naser Solutions
+- **Gründer & Ansprechpartner:** Yasin Adam Aissani (in Umschulung zum Fachinformatiker für Anwendungsentwicklung)
+- **Standort:** Kassel, Hessen, Deutschland (überregional digital tätig)
+- **Website:** https://www.naser-solutions.de/
+- **E-Mail:** info@naser-solutions.de
+- **Telefon:** +49 15560 729886
+- **Instagram:** https://instagram.com/naser.solutions
+- **Facebook:** https://www.facebook.com/profile.php?id=61588221712388
+- **Preisrahmen (Orientierung für kleinere Projekte):** ca. 100–500 Euro je nach Umfang (konkreter Umfang und Preis nach Absprache)
+
+---
+
+## Leistungen im Detail
+### 1. Webagentur Kassel (`https://www.naser-solutions.de/webagentur-kassel`)
+- Konzeption, Webdesign und responsive Webentwicklung (Smartphone, Tablet, Desktop)
+- Neue Websites und Relaunches bestehender Auftritte
+- Pflegbare CMS-Lösungen, Formulare, Buchungssysteme und Schnittstellen
+- Persönlicher Direktkontakt in Kassel sowie digitale Zusammenarbeit überregional
+
+### 2. Digital Marketing Kassel (`https://www.naser-solutions.de/digital-marketing-kassel`)
+- Suchmaschinenoptimierung (SEO) inkl. lokalem SEO für Kassel
+- Social-Media-Betreuung, Content-Planung und Fotografie
+- Pflege von Blogbeiträgen und Produktion von Cinematic Reels (Idee, Aufnahme, Schnitt)
+
+### 3. Anwendungsentwicklung Kassel (`https://www.naser-solutions.de/anwendungsentwicklung-kassel`)
+- Individuelle Webanwendungen, Kunden-Dashboards und CMS-Projekte
+- API-Integrationen, Formulare, Buchungssysteme und Automatisierungen
+- Praxisorientierte Weiterentwicklung parallel zur Umschulung zum Fachinformatiker für Anwendungsentwicklung
+
+---
+
+## Ausgewählte Referenzen & Projekte
+- **Haze & Chill Café (Kassel):** Website, Reels & visuelle Inhalte — https://www.haze-chill.com/
+- **Joe’s Garage (Kassel):** Website — https://www.joes-garage.net/
+- **Studio Glace14 (Paris 14e):** Website & Portfolio — https://www.glace14.com/
+- **Kassel United (Kassel):** Community-Website — https://www.kassel-united.de/
+- **cdemy:** Social-Media-Betreuung, Fotografie & Blogpflege
+- **Eigenes CMS & Kunden-Dashboard:** Open-Source-Projekt zur einfachen Website-Pflege — https://www.naser-solutions.de/CMS
+
+---
+
+## Kanonische Seitenstruktur
+- https://www.naser-solutions.de/ — Startseite
+- https://www.naser-solutions.de/webagentur-kassel — Webagentur Kassel
+- https://www.naser-solutions.de/digital-marketing-kassel — Digital Marketing Kassel
+- https://www.naser-solutions.de/anwendungsentwicklung-kassel — Anwendungsentwicklung Kassel
+- https://www.naser-solutions.de/leistungen — Leistungsübersicht
+- https://www.naser-solutions.de/projekte — Projekte & Referenzen
+- https://www.naser-solutions.de/ueber-uns — Über Yasin Adam Aissani
+- https://www.naser-solutions.de/ueber-uns/zertifikate — Zertifikate
+- https://www.naser-solutions.de/kontakt — Kontakt & Projektanfrage
+- https://www.naser-solutions.de/CMS — CMS & Kunden-Dashboard
+- https://www.naser-solutions.de/impressum — Impressum
+- https://www.naser-solutions.de/datenschutz — Datenschutz
+- https://www.naser-solutions.de/agb — AGB
+
+---
+
+## Häufige Fragen (FAQ)
+**Was bietet Naser Solutions als Webagentur in Kassel an?**
+Webdesign, Webentwicklung, SEO, Digital Marketing, Social Media Marketing, Content/Cinematic Reels, Website-Pflege sowie individuelle Web-Apps, CMS-Lösungen, Schnittstellen und Automatisierungen.
+
+**Was kostet eine Website bei Naser Solutions?**
+Für kleinere Projekte liegt der Orientierungsrahmen bei etwa 100–500 Euro je nach Umfang. Der konkrete Leistungsumfang und Preis werden vor Projektbeginn individuell vereinbart.
+
+**Kann man bestehende Websites überarbeiten oder Marketing ohne neue Website anfragen?**
+Ja, beides ist möglich — sowohl Relaunches bestehender Websites als auch reine SEO-/Social-Media-Betreuung auf vorhandenen Kanälen.
+
+**Wie schnell verbessert SEO die Sichtbarkeit?**
+Crawl- und Bewertungsphasen bei Suchmaschinen dauern erfahrungsgemäß Wochen bis Monate; feste Platzierungen oder sofortige Ergebnisse werden seriös nicht versprochen.
+
+**Ist die Umschulung zum Fachinformatiker bereits abgeschlossen?**
+Nein — Gründer Yasin Adam Aissani befindet sich aktuell in der Umschulung zum Fachinformatiker für Anwendungsentwicklung und arbeitet parallel praktisch an Web- und Kundenprojekten.

@@ -2,6 +2,8 @@
 
 > Naser Solutions (Gründer: Yasin Adam Aissani) ist eine Webagentur aus Kassel für Webdesign, Webentwicklung, SEO, Social Media Marketing, Content-Produktion und individuelle webbasierte Anwendungsentwicklung.
 
+Vollständiges Dossier: https://www.naser-solutions.de/llms-full.txt
+
 ## Überblick
 - **Name:** Naser Solutions
 - **Gründer & Ansprechpartner:** Yasin Adam Aissani (in Umschulung zum Fachinformatiker für Anwendungsentwicklung)
